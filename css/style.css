@@ -1127,3 +1127,231 @@ img { max-width: 100%; display: block; }
 .da-binder-body { width: 40px; height: 18px; background: #222; border-radius: 2px; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.3); position: relative; z-index: 2; border-bottom: 3px solid #000; }
 .da-binder-handle { width: 30px; height: 25px; border: 3px solid #ccc; border-radius: 120px 120px 0 0; position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; }
 .da-binder-handle.up { top: -20px; }
+
+/* =============================================
+   STYLE LEROY TREBLOT — REFONTE D.A.
+   ============================================= */
+
+/* --- HERO IMMERSIF --- */
+.lt-hero {
+  position: relative;
+  height: 85vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background-color: #000;
+}
+
+.lt-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.lt-hero-media img,
+.lt-hero-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lt-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.1) 0%,
+    rgba(0,0,0,0.3) 50%,
+    rgba(0,0,0,0.85) 100%
+  );
+}
+
+.lt-hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 48px 80px;
+  color: #fff;
+}
+
+.lt-hero-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 32px;
+  transition: color var(--t-fast), transform var(--t-fast);
+}
+.lt-hero-back:hover {
+  color: #fff;
+  transform: translateX(-4px);
+}
+
+.lt-hero-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.lt-hero-title {
+  font-size: clamp(38px, 7vw, 84px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+/* --- SECTION CONCEPT (GRAND TEXTE) --- */
+.lt-text-section {
+  padding: 100px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.lt-concept-title {
+  font-size: clamp(26px, 4.5vw, 56px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+  margin-bottom: 28px;
+  text-wrap: balance;
+}
+
+.lt-concept-desc {
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+  max-width: 900px;
+}
+
+/* --- GRILLE MÉDIA ASYMÉTRIQUE --- */
+.lt-grid-section {
+  padding: 0 48px 100px;
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.lt-grid-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+@media (min-width: 769px) {
+  .lt-grid-row.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lt-grid-row.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.lt-media-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.03);
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  transition: transform var(--t-smooth), box-shadow var(--t-smooth);
+}
+
+.lt-media-card img,
+.lt-media-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 20px;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.lt-media-card:hover img,
+.lt-media-card:hover video {
+  transform: scale(1.015);
+}
+
+/* Aspects ratios */
+.lt-aspect-video { aspect-ratio: 16/9; }
+.lt-aspect-square { aspect-ratio: 1/1; }
+.lt-aspect-portrait { aspect-ratio: 4/5; }
+.lt-aspect-mobile { aspect-ratio: 9/16; }
+.lt-aspect-bento { aspect-ratio: 699/787; } /* Format Leroy Tremblot */
+.lt-aspect-wide { aspect-ratio: 21/9; }
+
+@media (max-width: 768px) {
+  .lt-aspect-wide { aspect-ratio: 16/9; }
+  .lt-aspect-bento { aspect-ratio: 1/1; }
+  .lt-grid-section { padding: 0 24px 60px; gap: 16px; }
+  .lt-grid-row { gap: 16px; }
+  .lt-text-section { padding: 60px 24px; }
+  .lt-hero-content { padding: 40px 24px 60px; }
+}
+
+/* --- ANIMATION DE REVEAL AU SCROLL --- */
+.lt-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lt-reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lt-delay-1 { transition-delay: 0.1s; }
+.lt-delay-2 { transition-delay: 0.2s; }
+.lt-delay-3 { transition-delay: 0.3s; }
+
+/* === SHOTV INTEGRATIONS === */
+.hero-video-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.12;
+}
+
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(245,245,247,0.1) 0%, rgba(245,245,247,0.85) 100%);
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  #focus-shotv .focus-container {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+}
+
+

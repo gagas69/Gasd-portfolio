@@ -426,6 +426,94 @@
     }
 
     async function loadProject(id) {
+      if (id === 'shotv') {
+        renderProject({
+          titre: "shotv",
+          tag: "Direction Artistique & Live Graphics",
+          folder: 'da',
+          dateAdded: "2026-05-28T00:00:00Z",
+          couleur1: "#262626",
+          couleur2: "#FFA8D3",
+          description: `
+            <div style="font-family: var(--font); padding-right: 20px;">
+              
+              <!-- SECTION : CONCEPT -->
+              <h3 style="font-size: 26px; font-weight: 800; color: #FFA8D3; margin-bottom: 16px; letter-spacing: -0.02em;">Une nouvelle ère pour le sport amateur</h3>
+              <p style="margin-bottom: 40px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
+                <strong style="color:var(--color-text);">shotv</strong> redéfinit l'expérience du sport amateur en apportant les codes visuels du broadcast professionnel aux clubs locaux. Conçu comme un outil complet de diffusion en direct, shotv intègre des affichages de score dynamiques et des widgets statistiques de pointe.
+              </p>
+
+              <!-- BANNIÈRE PRINCIPALE -->
+              <div style="margin-bottom: 50px;">
+                <img src="asset/dossier shotv/shootv-01.png" style="width: 100%; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.1); display: block;" alt="shotv Brand Identity">
+              </div>
+
+              <!-- SECTION : DESIGN SYSTEM -->
+              <h3 style="font-size: 26px; font-weight: 800; color: #FFA8D3; margin-bottom: 16px; letter-spacing: -0.02em;">Identité Chromatique &amp; Typographie</h3>
+              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
+                L'identité visuelle de shotv repose sur un contraste saisissant entre un fond anthracite profond et des couleurs d'accentuation ultra-lumineuses : le Rose Pastel (#FFA8D3) et le Vert Néon/Lime (#E9FE71). La typographie <strong style="color:var(--color-text);">Bebas Neue</strong> (pour les scores et données) et <strong style="color:var(--color-text);">Inter</strong> (pour les textes) assurent une lisibilité maximale en diffusion.
+              </p>
+              
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 50px;">
+                <div style="background:#262626; height:120px; border-radius:16px; display:flex; flex-direction:column; justify-content:flex-end; padding:15px; border: 1px solid rgba(255,255,255,0.1);">
+                  <span style="font-size:14px; font-weight:900; color:#ffffff; font-family:'Bebas Neue'; letter-spacing:1px;">ANTHRACITE</span>
+                  <span style="font-size:11px; font-weight:700; color:rgba(255,255,255,0.6); letter-spacing:0.1em;">#262626</span>
+                </div>
+                <div style="background:#FFA8D3; height:120px; border-radius:16px; display:flex; flex-direction:column; justify-content:flex-end; padding:15px;">
+                  <span style="font-size:14px; font-weight:900; color:#262626; font-family:'Bebas Neue'; letter-spacing:1px;">ROSE PASTEL</span>
+                  <span style="font-size:11px; font-weight:700; color:#262626; letter-spacing:0.1em;">#FFA8D3</span>
+                </div>
+                <div style="background:#E9FE71; height:120px; border-radius:16px; display:flex; flex-direction:column; justify-content:flex-end; padding:15px;">
+                  <span style="font-size:14px; font-weight:900; color:#262626; font-family:'Bebas Neue'; letter-spacing:1px;">NEON LIME</span>
+                  <span style="font-size:11px; font-weight:700; color:#262626; letter-spacing:0.1em;">#E9FE71</span>
+                </div>
+              </div>
+
+              <!-- SECTION : GRAPHIQUES & STATS -->
+              <h3 style="font-size: 26px; font-weight: 800; color: #FFA8D3; margin-bottom: 16px; letter-spacing: -0.02em;">Système d'Affichage Dynamique</h3>
+              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
+                L'écosystème graphique inclut des widgets d'attaque, des fiches de statistiques de joueurs complexes, des graphes de momentum, des probabilités de victoire en direct et des alertes de buts clignotantes.
+              </p>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 50px;">
+                <div style="text-align:center;">
+                  <img src="asset/dossier shotv/shootv-03.png" style="width: 100%; border-radius:16px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);" alt="Scorebug & Timer">
+                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Scorebug & Timer principal</p>
+                </div>
+                <div style="text-align:center;">
+                  <img src="asset/dossier shotv/shootv-04.png" style="width: 100%; border-radius:16px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);" alt="Statistiques de match">
+                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Cartouche statistique Joueur</p>
+                </div>
+                <div style="text-align:center;">
+                  <img src="asset/dossier shotv/shootv-05.png" style="width: 100%; border-radius:16px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);" alt="Composition & Remplaçants">
+                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Widget météo & sponsors</p>
+                </div>
+                <div style="text-align:center;">
+                  <img src="asset/dossier shotv/shootv-06.png" style="width: 100%; border-radius:16px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);" alt="Classement en direct">
+                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Transition & Stinger animé</p>
+                </div>
+              </div>
+
+              <!-- JINGLE D'INTRO VIDEO -->
+              <h3 style="font-size: 26px; font-weight: 800; color: #FFA8D3; margin-bottom: 16px; letter-spacing: -0.02em;">Le Jingle d'Intro &amp; Signature Sonore</h3>
+              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
+                Ce jingle d'introduction sert d'intro pour les rediffusions des matchs. Il intègre une signature sonore marquante qui rappelle le monde du football et transmet toute la ferveur d'un but.
+              </p>
+              
+              <div style="border-radius:18px; overflow:hidden; background:#000; box-shadow: 0 15px 45px rgba(0,0,0,0.3); max-width:600px; margin: 0 auto 50px;">
+                <video controls width="100%" style="display:block;">
+                  <source src="asset/dossier shotv/videoJingleshotvQu'est-ce .mov" type="video/quicktime">
+                  Votre navigateur ne supporte pas la lecture de vidéos.
+                </video>
+              </div>
+
+            </div>
+          `,
+          photos: ["asset/dossier shotv/shootv-01.png"]
+        });
+        return;
+      }
+
       if (id === 'piko') {
         renderProject({
           titre: "Piko",
@@ -794,109 +882,433 @@
       const photos = data.photos || [];
       const hasCover = photos.length > 0;
 
-      // ---- Hero background ----
-      let heroBg = '';
-      if (hasCover) {
-        heroBg = `background-image: url('${photos[0]}');`;
-      } else {
-        heroBg = `background: linear-gradient(145deg, ${data.couleur1 || '#a18cd1'}, ${data.couleur2 || '#fbc2eb'});`;
+      // Hero media setup
+      let heroMediaHTML = '';
+      let videoCoverPath = '';
+      if (docId === 'pilot') {
+        videoCoverPath = 'asset/dossier pilot/1226.mp4';
+      } else if (docId === 'adamo') {
+        videoCoverPath = 'asset/dossier da adamo/BonGusto - Pasta Con Sarde (Da Adamo).mov';
+      } else if (docId === 'shotv') {
+        videoCoverPath = "asset/dossier shotv/videoJingleshotvQu'est-ce .mov";
       }
 
-      // ---- Date ----
-      const dateStr = data.dateAdded
-        ? new Date(data.dateAdded).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long' })
-        : null;
-
-      // ---- Photo gallery HTML ----
-      let galleryHTML = '';
-      if (photos.length === 0) {
-        galleryHTML = `<div class="da-gallery-placeholder" style="background: linear-gradient(145deg, ${data.couleur1 || '#a18cd1'}, ${data.couleur2 || '#fbc2eb'});"></div>`;
+      if (videoCoverPath) {
+        heroMediaHTML = `<div class="lt-hero-media"><video src="${videoCoverPath}" autoplay loop muted playsinline></video></div>`;
+      } else if (hasCover) {
+        heroMediaHTML = `<div class="lt-hero-media" style="background-image: url('${photos[0]}'); background-size: cover; background-position: center;"></div>`;
       } else {
-        galleryHTML = photos.map((url, i) =>
-          `<img class="da-gallery-img" src="${url}" alt="Photo ${i+1} — ${data.titre}" loading="lazy" onclick="openLightbox(${i})" />`
-        ).join('');
+        heroMediaHTML = `<div class="lt-hero-media" style="background: linear-gradient(145deg, ${data.couleur1 || '#a18cd1'}, ${data.couleur2 || '#fbc2eb'});"></div>`;
       }
 
-      // ---- External link ----
+      // Concept texts
+      let conceptTitle = "Une intention créative forte.";
+      let conceptDesc = data.description || "Aucune description disponible.";
+
+      if (docId === 'shotv') {
+        conceptTitle = "Une nouvelle ère de diffusion pour le sport amateur. Des diffusions en direct pensées comme du contenu professionnel.";
+        conceptDesc = "shotv est un outil complet de diffusion en direct conçu spécifiquement pour les clubs de sport amateurs. Il apporte des affichages de score automatisés, des fiches de statistiques de joueurs avancées, des graphes de momentum et des transitions animées (stingers) dignes de chaînes de télévision professionnelles.";
+      } else if (docId === 'piko') {
+        conceptTitle = "Vos soirées ne seront plus jamais les mêmes. Un jeu de cartes social et ludique.";
+        conceptDesc = "Piko est l'ultime compagnon de vos soirées. Imaginé pour briser la glace et créer des moments mémorables, le jeu propose 7 modes différents allant du classique 'Action ou Vérité' au redoutable 'Mode Hot'. Le design de l'interface en format Bento permet une navigation ultra-fluide entre les catégories.";
+      } else if (docId === 'pilot') {
+        conceptTitle = "Simplifier la vie des créateurs indépendants. Une interface épurée et efficace.";
+        conceptDesc = "Pilot est une application tout-en-un conçue pour répondre aux défis administratifs des créateurs freelances. L'objectif était de centraliser en une seule interface fluide la gestion des clients, la facturation, la planification des tournages et le suivi des déclarations. L'identité visuelle repose sur un rouge corail dynamique allié à la typographie manuscrite Ahsing.";
+      } else if (docId === 'mursmurs') {
+        conceptTitle = "Un média digital autour de l'architecture. Des contrastes graphiques tranchés.";
+        conceptDesc = "Murs Murs est un média en ligne dédié au design d'intérieur et aux espaces. La charte graphique s'articule autour d'un découpage géométrique en losange et d'une palette chromatique riche (Bleu Nuit, Jaune Chartreuse, Pêche et Sauge), rompant avec la neutralité habituelle du secteur.";
+      } else if (docId === 'adamo') {
+        conceptTitle = "Une identité Sicilienne authentique, sans clichés. Pizzeria et épicerie fine.";
+        conceptDesc = "Refonte complète de l'identité visuelle de Da Adamo à Mazingarbe. Exit les clichés italiens ordinaires : la charte graphique s'articule autour de motifs traditionnels en céramique Majolique et exploite un univers chromatique profond (Bleu Nuit, Terracotta, Vert Olive et Crème) décliné sur boîte à pizza, tabliers et menus.";
+      } else if (docId === 'oagc') {
+        conceptTitle = "Une porte d'entrée vers les étoiles. Rendre l'astronomie accueillante.";
+        conceptDesc = "Refonte UX/UI de l'Observatoire du Gros Cerveau. L'interface a été conçue pour guider l'utilisateur avec simplicité à travers des sujets scientifiques complexes. L'identité graphique emploie un vert olive profond en hommage à la géologie du massif calcaire local, couplé à une typographie futuriste d'exploration.";
+      }
+
+      // Asymmetric Grid generation
+      let gridHTML = '';
+      if (docId === 'shotv') {
+        gridHTML = `
+          <!-- Row 1: Banner full width -->
+          <div class="lt-grid-row">
+            <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier shotv/shootv-01.png" alt="shotv Banner" onclick="openLightbox(0)">
+            </div>
+          </div>
+          <!-- Row 2: 2-column details -->
+          <div class="lt-grid-row cols-2">
+            <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier shotv/shootv-02.png" alt="shotv Interface" onclick="openLightbox(1)">
+            </div>
+            <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="background:#262626; padding: 40px; display:flex; flex-direction:column; justify-content:center; gap:20px; color:#fff;">
+              <h4 style="font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#E9FE71; margin:0 0 10px; font-family:'Inter';">Charte de Couleurs</h4>
+              <div style="display:flex; flex-direction:column; gap:12px; font-family:'Inter';">
+                <div style="display:flex; align-items:center; gap:16px;"><div style="width:40px; height:40px; border-radius:50%; background:#262626; border:2px solid #FFA8D3;"></div><div><div style="font-weight:700; font-size:14px;">Anthracite</div><div style="font-size:12px; color:rgba(255,255,255,0.6);">#262626</div></div></div>
+                <div style="display:flex; align-items:center; gap:16px;"><div style="width:40px; height:40px; border-radius:50%; background:#FFA8D3;"></div><div><div style="font-weight:700; font-size:14px; color:#FFA8D3;">Rose Pastel</div><div style="font-size:12px; color:rgba(255,255,255,0.6);">#FFA8D3</div></div></div>
+                <div style="display:flex; align-items:center; gap:16px;"><div style="width:40px; height:40px; border-radius:50%; background:#E9FE71;"></div><div><div style="font-weight:700; font-size:14px; color:#E9FE71;">Neon Lime</div><div style="font-size:12px; color:rgba(255,255,255,0.6);">#E9FE71</div></div></div>
+              </div>
+            </div>
+          </div>
+          <!-- Row 3: 2-column displays -->
+          <div class="lt-grid-row cols-2">
+            <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier shotv/shootv-03.png" alt="Scorebug Showcase" onclick="openLightbox(2)">
+            </div>
+            <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
+              <img src="asset/dossier shotv/shootv-04.png" alt="Player Card Showcase" onclick="openLightbox(3)">
+            </div>
+          </div>
+          <!-- Row 4: 2-column more display widgets -->
+          <div class="lt-grid-row cols-2">
+            <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier shotv/shootv-05.png" alt="Weather Widget Showcase" onclick="openLightbox(4)">
+            </div>
+            <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
+              <img src="asset/dossier shotv/aa.png" alt="Stinger Transition Showcase" onclick="openLightbox(5)">
+            </div>
+          </div>
+          <!-- Row 5: Intro Jingle full width video player -->
+          <div class="lt-grid-row">
+            <div class="lt-reveal" style="width: 100%; margin-top: 40px;">
+              <h3 style="font-size: 24px; font-weight: 800; color: var(--color-text); margin-bottom: 12px; letter-spacing: -0.02em; text-align: left;">Le Jingle de Rediffusion &amp; Signature Sonore</h3>
+              <p style="font-size: 16px; line-height: 1.75; color: var(--color-text-secondary); margin-bottom: 24px; text-align: left; max-width: 800px;">
+                Ce jingle d'introduction sert d'intro pour les rediffusions des matchs. Il intègre une signature sonore marquante qui rappelle le monde du football et transmet toute la ferveur d'un but marqué.
+              </p>
+              <div class="lt-media-card lt-aspect-video" style="border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 20px 40px rgba(0,0,0,0.12);">
+                <video src="asset/dossier shotv/videoJingleshotvQu'est-ce .mov" controls playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+              </div>
+            </div>
+          </div>
+          <!-- Row 6: Presentation Video full width video player -->
+          <div class="lt-grid-row">
+            <div class="lt-reveal" style="width: 100%; margin-top: 50px;">
+              <h3 style="font-size: 24px; font-weight: 800; color: var(--color-text); margin-bottom: 12px; letter-spacing: -0.02em; text-align: left;">Découvrir en action tout ce que propose ce service</h3>
+              <p style="font-size: 16px; line-height: 1.75; color: var(--color-text-secondary); margin-bottom: 24px; text-align: left; max-width: 800px;">
+                Visionnez la vidéo de présentation complète pour voir en action toutes les capacités d'affichage de scores, les transitions dynamiques et les widgets d'analyses conçus pour shotv.
+              </p>
+              <div class="lt-media-card lt-aspect-video" style="border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 20px 40px rgba(0,0,0,0.12);">
+                <video src="asset/dossier shotv/video pres short.mov" controls playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (docId === 'piko') {
+        gridHTML = `
+          <!-- Row 1: Logo Banner full width -->
+          <div class="lt-grid-row">
+            <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier piko/piko logo grabd-01.png" alt="Piko Logo Grande" onclick="openLightbox(0)">
+            </div>
+          </div>
+          <!-- Row 2: 3-column phone app screens -->
+          <div class="lt-grid-row cols-3">
+            <div class="lt-media-card lt-aspect-mobile lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier piko/IMG_1340.PNG" alt="Piko Screen 1" onclick="openLightbox(1)">
+            </div>
+            <div class="lt-media-card lt-aspect-mobile lt-reveal lt-delay-1" style="cursor:zoom-in;">
+              <img src="asset/dossier piko/IMG_1341.PNG" alt="Piko Screen 2" onclick="openLightbox(2)">
+            </div>
+            <div class="lt-media-card lt-aspect-mobile lt-reveal lt-delay-2" style="cursor:zoom-in;">
+              <img src="asset/dossier piko/IMG_1342.PNG" alt="Piko Screen 3" onclick="openLightbox(3)">
+            </div>
+          </div>
+          <!-- Row 3: 2-column logo variations -->
+          <div class="lt-grid-row cols-2">
+            <div class="lt-media-card lt-aspect-square lt-reveal" style="background:#dec8c8; display:flex; justify-content:center; align-items:center; padding: 40px; cursor:zoom-in;" onclick="openLightbox(4)">
+              <img src="asset/dossier piko/piko logo grabd-02.png" style="max-height:80%; max-width:80%; object-fit:contain;" alt="Piko Light">
+            </div>
+            <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="background:#1a1a1a; display:flex; justify-content:center; align-items:center; padding: 40px; cursor:zoom-in;" onclick="openLightbox(5)">
+              <img src="asset/dossier piko/piko black.png" style="max-height:70%; max-width:70%; object-fit:contain;" alt="Piko Dark">
+            </div>
+          </div>
+          <!-- Row 4: 3-column more screens -->
+          <div class="lt-grid-row cols-3">
+            <div class="lt-media-card lt-aspect-mobile lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier piko/IMG_1343.PNG" alt="Piko Screen 4" onclick="openLightbox(6)">
+            </div>
+            <div class="lt-media-card lt-aspect-mobile lt-reveal lt-delay-1" style="cursor:zoom-in;">
+              <img src="asset/dossier piko/IMG_1344.PNG" alt="Piko Screen 5" onclick="openLightbox(7)">
+            </div>
+            <div class="lt-media-card lt-aspect-mobile lt-reveal lt-delay-2" style="cursor:zoom-in;">
+              <img src="asset/dossier piko/IMG_1345.PNG" alt="Piko Screen 6" onclick="openLightbox(8)">
+            </div>
+          </div>
+        `;
+      } else if (docId === 'pilot') {
+        gridHTML = `
+          <!-- Row 1: Intro Video Loop full width -->
+          <div class="lt-grid-row">
+            <div class="lt-media-card lt-aspect-video lt-reveal">
+              <video src="asset/dossier pilot/1226.mp4" autoplay loop muted playsinline></video>
+            </div>
+          </div>
+          <!-- Row 2: 2-column App Dashboards -->
+          <div class="lt-grid-row cols-2">
+            <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier pilot/IMG_8978.PNG" alt="Dashboard Principal" onclick="openLightbox(0)">
+            </div>
+            <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
+              <img src="asset/dossier pilot/IMG_8979.PNG" alt="Gestion des Factures" onclick="openLightbox(1)">
+            </div>
+          </div>
+          <!-- Row 3: 2-column Scheduler URSSAF -->
+          <div class="lt-grid-row cols-2">
+            <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier pilot/IMG_9062.PNG" alt="Agenda Tournages" onclick="openLightbox(2)">
+            </div>
+            <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
+              <img src="asset/dossier pilot/IMG_9066.PNG" alt="Suivi URSSAF" onclick="openLightbox(3)">
+            </div>
+          </div>
+          <!-- Row 4: Logo/Brand mockup full width -->
+          <div class="lt-grid-row">
+            <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier pilot/Design sans titre.png" alt="Pilot Brand mockup" onclick="openLightbox(4)">
+            </div>
+          </div>
+        `;
+      } else if (docId === 'mursmurs') {
+        gridHTML = `
+          <!-- Row 1: Logo Banner full width -->
+          <div class="lt-grid-row">
+            <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/murs. murs/charte graphique murs murs-02.png" alt="Logo Murs Murs Banner" onclick="openLightbox(0)">
+            </div>
+          </div>
+          <!-- Row 2: 2-column Layout Spec and Colors -->
+          <div class="lt-grid-row cols-2">
+            <div class="lt-media-card lt-aspect-bento lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/murs. murs/charte graphique murs murs-01.png" alt="Système Graphique Specs" onclick="openLightbox(1)">
+            </div>
+            <div class="lt-media-card lt-aspect-bento lt-reveal lt-delay-1" style="background:#0D2133; padding: 40px; display:flex; flex-direction:column; justify-content:center; gap:20px; color:#fff;">
+              <h4 style="font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#CDD46B; margin:0 0 10px;">Palette Chromatique</h4>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; align-items:center; gap:16px;"><div style="width:40px; height:40px; border-radius:50%; background:#0D2133; border:2px solid #CDD46B;"></div><div><div style="font-weight:700; font-size:14px;">Bleu Nuit</div><div style="font-size:12px; color:rgba(255,255,255,0.6);">#0D2133</div></div></div>
+                <div style="display:flex; align-items:center; gap:16px;"><div style="width:40px; height:40px; border-radius:50%; background:#CDD46B;"></div><div><div style="font-weight:700; font-size:14px; color:#CDD46B;">Jaune Chartreuse</div><div style="font-size:12px; color:rgba(255,255,255,0.6);">#CDD46B</div></div></div>
+                <div style="display:flex; align-items:center; gap:16px;"><div style="width:40px; height:40px; border-radius:50%; background:#F5A07A;"></div><div><div style="font-weight:700; font-size:14px;">Pêche Douce</div><div style="font-size:12px; color:rgba(255,255,255,0.6);">#F5A07A</div></div></div>
+                <div style="display:flex; align-items:center; gap:16px;"><div style="width:40px; height:40px; border-radius:50%; background:#C5DCC0;"></div><div><div style="font-weight:700; font-size:14px;">Vert Sauge</div><div style="font-size:12px; color:rgba(255,255,255,0.6);">#C5DCC0</div></div></div>
+              </div>
+            </div>
+          </div>
+          <!-- Row 3: 3-column Instagram Posts -->
+          <div class="lt-grid-row cols-3">
+            <div class="lt-media-card lt-aspect-portrait lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/murs. murs/charte graphique murs murs-04.png" alt="Instagram Post 1" onclick="openLightbox(2)">
+            </div>
+            <div class="lt-media-card lt-aspect-portrait lt-reveal lt-delay-1" style="cursor:zoom-in;">
+              <img src="asset/murs. murs/charte graphique murs murs-05.png" alt="Instagram Post 2" onclick="openLightbox(3)">
+            </div>
+            <div class="lt-media-card lt-aspect-portrait lt-reveal lt-delay-2" style="cursor:zoom-in;">
+              <img src="asset/murs. murs/charte graphique murs murs-06.png" alt="Instagram Post 3" onclick="openLightbox(4)">
+            </div>
+          </div>
+        `;
+      } else if (docId === 'adamo') {
+        gridHTML = `
+          <!-- Row 1: Brand Video full width -->
+          <div class="lt-grid-row">
+            <div class="lt-media-card lt-aspect-video lt-reveal">
+              <video src="asset/dossier da adamo/BonGusto - Pasta Con Sarde (Da Adamo).mov" poster="asset/dossier da adamo/admin.jpeg" autoplay loop muted playsinline></video>
+            </div>
+          </div>
+          <!-- Row 2: 2-column Print & Packaging -->
+          <div class="lt-grid-row cols-2">
+            <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier da adamo/Boîte a pizza.png" alt="Boîte à pizza mockup" onclick="openLightbox(0)">
+            </div>
+            <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
+              <img src="asset/dossier da adamo/Tablier.png" alt="Tabliers staff mockup" onclick="openLightbox(1)">
+            </div>
+          </div>
+          <!-- Row 3: Menu mockup full width -->
+          <div class="lt-grid-row">
+            <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier da adamo/carte mockup.png" alt="Mockup Menu" onclick="openLightbox(2)">
+            </div>
+          </div>
+          <!-- Row 4: 2-column Web layout and food cover -->
+          <div class="lt-grid-row cols-2">
+            <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/dossier da adamo/maquette site.png" alt="Maquette site web mockup" onclick="openLightbox(3)">
+            </div>
+            <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
+              <img src="asset/dossier da adamo/admin.jpeg" alt="Food Cover Photo" onclick="openLightbox(4)">
+            </div>
+          </div>
+        `;
+      } else if (docId === 'oagc') {
+        gridHTML = `
+          <!-- Row 1: Observation scene full width -->
+          <div class="lt-grid-row">
+            <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/oagc/observation.png" alt="Observation" onclick="openLightbox(0)">
+            </div>
+          </div>
+          <!-- Row 2: 2-column Logo Designs -->
+          <div class="lt-grid-row cols-2">
+            <div class="lt-media-card lt-aspect-square lt-reveal" style="background:#e1eaf0; padding: 40px; display:flex; justify-content:center; align-items:center; cursor:zoom-in;" onclick="openLightbox(1)">
+              <img src="asset/oagc/logo seul.png" style="max-height:85%; max-width:85%; object-fit:contain;" alt="OAGC Logo Symbole">
+            </div>
+            <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="background:#1a3c20; padding: 40px; display:flex; justify-content:center; align-items:center; cursor:zoom-in;" onclick="openLightbox(2)">
+              <img src="asset/oagc/logo vert.png" style="max-height:85%; max-width:85%; object-fit:contain;" alt="OAGC Logo Vert">
+            </div>
+          </div>
+          <!-- Row 3: Poster full width -->
+          <div class="lt-grid-row">
+            <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/oagc/affiche .png" alt="OAGC Affiche de communication" onclick="openLightbox(3)">
+            </div>
+          </div>
+          <!-- Row 4: 2-column UI mockups -->
+          <div class="lt-grid-row cols-2">
+            <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/oagc/gros-cerveau.png" alt="OAGC Gros Cerveau Screen" onclick="openLightbox(4)">
+            </div>
+            <div class="lt-media-card lt-aspect-video lt-reveal lt-delay-1" style="cursor:zoom-in;">
+              <img src="asset/oagc/hero-bg.png" alt="OAGC Hero screen" onclick="openLightbox(5)">
+            </div>
+          </div>
+        `;
+      } else {
+        // Dynamic loading from Firebase: build asymmetric structure from loaded photo array
+        if (photos.length > 0) {
+          let rows = [];
+          let idx = 0;
+          while (idx < photos.length) {
+            if (idx === 0) {
+              // Row 1: Full-width cover
+              rows.push(`
+                <div class="lt-grid-row">
+                  <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
+                    <img src="${photos[idx]}" alt="Creation ${idx+1}" onclick="openLightbox(${idx})">
+                  </div>
+                </div>
+              `);
+              idx += 1;
+            } else if (idx + 1 < photos.length) {
+              // Row 2: 2-columns (side by side)
+              rows.push(`
+                <div class="lt-grid-row cols-2">
+                  <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
+                    <img src="${photos[idx]}" alt="Creation ${idx+1}" onclick="openLightbox(${idx})">
+                  </div>
+                  <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
+                    <img src="${photos[idx+1]}" alt="Creation ${idx+2}" onclick="openLightbox(${idx+1})">
+                  </div>
+                </div>
+              `);
+              idx += 2;
+            } else {
+              // Remaining single photo: Full-width widescreen
+              rows.push(`
+                <div class="lt-grid-row">
+                  <div class="lt-media-card lt-aspect-wide lt-reveal" style="cursor:zoom-in;">
+                    <img src="${photos[idx]}" alt="Creation ${idx+1}" onclick="openLightbox(${idx})">
+                  </div>
+                </div>
+              `);
+              idx += 1;
+            }
+          }
+          gridHTML = rows.join('');
+        }
+      }
+
+      // External link button
       const linkHTML = data.lien
-        ? `<a href="${data.lien}" target="_blank" rel="noopener" class="da-meta-link">
-             Voir le projet complet ↗
-           </a>`
+        ? `<div style="text-align:center; margin-top:40px;"><a href="${data.lien}" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:16px;">Voir le site web du projet ↗</a></div>`
         : '';
 
       const backLink = (data.folder === 'da') ? 'creations-da.html' : 'creations.html';
 
+      // Assemble page body in Leroy Tremblot layout
       const page = document.getElementById('projectPage');
       page.innerHTML = `
         <!-- HERO -->
-        <div class="da-project-hero">
-          <div class="da-hero-bg" style="${heroBg}"></div>
-          <div class="da-hero-overlay"></div>
-          <div class="da-hero-content">
-            <a href="${backLink}" class="da-back-link">Retour aux créations</a>
-            ${data.tag ? `<div class="da-hero-tag">${data.tag}</div>` : ''}
-            <h1 class="da-hero-title">${data.titre || 'Projet sans titre'}</h1>
+        <div class="lt-hero">
+          ${heroMediaHTML}
+          <div class="lt-hero-overlay"></div>
+          <div class="lt-hero-content">
+            <a href="${backLink}" class="lt-hero-back">← Retour aux créations</a>
+            <div>
+              ${data.tag ? `<div class="lt-hero-tag">${data.tag}</div>` : ''}
+            </div>
+            <h1 class="lt-hero-title">${data.titre || 'Projet sans titre'}</h1>
           </div>
         </div>
 
-        <!-- BODY -->
-        <div class="da-body">
+        <!-- TEXT SECTION CONCEPT -->
+        <section class="lt-text-section lt-reveal">
+          <h2 class="lt-concept-title">${conceptTitle}</h2>
+          <p class="lt-concept-desc">${conceptDesc}</p>
+        </section>
 
-          <div class="da-intro">
-            <!-- Description -->
-            <div>
-              ${data.description
-                ? `<div class="da-description">${data.description}</div>`
-                : `<div class="da-description" style="color:var(--color-text-secondary);">Aucune description disponible pour ce projet.</div>`
-              }
-            </div>
-
-            <!-- Meta card -->
-            <aside class="da-meta">
-              ${data.tag ? `
-              <div class="da-meta-row">
-                <div class="da-meta-label">Client / Tag</div>
-                <div class="da-meta-value">${data.tag}</div>
-              </div>` : ''}
-              <div class="da-meta-row">
-                <div class="da-meta-label">Catégorie</div>
-                <div class="da-meta-value">Direction Artistique</div>
-              </div>
-              ${dateStr ? `
-              <div class="da-meta-row">
-                <div class="da-meta-label">Date</div>
-                <div class="da-meta-value">${dateStr}</div>
-              </div>` : ''}
-              ${photos.length > 0 ? `
-              <div class="da-meta-row">
-                <div class="da-meta-label">Photos</div>
-                <div class="da-meta-value">${photos.length} visuel${photos.length > 1 ? 's' : ''}</div>
-              </div>` : ''}
-              ${linkHTML}
-            </aside>
-          </div>
-
-          <!-- Gallery -->
-          ${photos.length > 0 ? `
-          <div class="da-gallery-title">Galerie du projet</div>
-          <div class="da-gallery">
-            ${galleryHTML}
-          </div>` : ''}
-
+        <!-- MEDIA GRID SECTION -->
+        <section class="lt-grid-section">
+          ${gridHTML}
+          ${linkHTML}
+          
           <!-- CTA -->
-          <div class="da-cta">
+          <div class="da-cta lt-reveal" style="margin-top:100px;">
             <p>Envie de collaborer ?</p>
             <h2>Parlons-en.</h2>
             <a href="mailto:contact@gasdproduction.com" class="btn btn-primary" style="font-size:17px; padding:18px 40px;">
               Me contacter
             </a>
           </div>
-
-        </div>
+        </section>
       `;
 
       // Store photos globally for lightbox
-      window._daPhotos = photos;
+      let lightboxPhotos = photos;
+      if (docId === 'shotv') {
+        lightboxPhotos = [
+          "asset/dossier shotv/shootv-01.png",
+          "asset/dossier shotv/shootv-02.png",
+          "asset/dossier shotv/shootv-03.png",
+          "asset/dossier shotv/shootv-04.png",
+          "asset/dossier shotv/shootv-05.png",
+          "asset/dossier shotv/aa.png"
+        ];
+      } else if (docId === 'piko') {
+        lightboxPhotos = [
+          "asset/dossier piko/piko logo grabd-01.png",
+          "asset/dossier piko/IMG_1340.PNG", "asset/dossier piko/IMG_1341.PNG", "asset/dossier piko/IMG_1342.PNG",
+          "asset/dossier piko/piko logo grabd-02.png", "asset/dossier piko/piko black.png",
+          "asset/dossier piko/IMG_1343.PNG", "asset/dossier piko/IMG_1344.PNG", "asset/dossier piko/IMG_1345.PNG"
+        ];
+      } else if (docId === 'pilot') {
+        lightboxPhotos = [
+          "asset/dossier pilot/IMG_8978.PNG", "asset/dossier pilot/IMG_8979.PNG",
+          "asset/dossier pilot/IMG_9062.PNG", "asset/dossier pilot/IMG_9066.PNG",
+          "asset/dossier pilot/Design sans titre.png"
+        ];
+      } else if (docId === 'mursmurs') {
+        lightboxPhotos = [
+          "asset/murs. murs/charte graphique murs murs-02.png",
+          "asset/murs. murs/charte graphique murs murs-01.png",
+          "asset/murs. murs/charte graphique murs murs-04.png",
+          "asset/murs. murs/charte graphique murs murs-05.png",
+          "asset/murs. murs/charte graphique murs murs-06.png"
+        ];
+      } else if (docId === 'adamo') {
+        lightboxPhotos = [
+          "asset/dossier da adamo/Boîte a pizza.png", "asset/dossier da adamo/Tablier.png",
+          "asset/dossier da adamo/carte mockup.png", "asset/dossier da adamo/maquette site.png",
+          "asset/dossier da adamo/admin.jpeg"
+        ];
+      } else if (docId === 'oagc') {
+        lightboxPhotos = [
+          "asset/oagc/observation.png", "asset/oagc/logo seul.png", "asset/oagc/logo vert.png",
+          "asset/oagc/affiche .png", "asset/oagc/gros-cerveau.png", "asset/oagc/hero-bg.png"
+        ];
+      }
+      window._daPhotos = lightboxPhotos;
+
+      // Trigger scroll reveal observer binding
+      if (window.initLtReveals) {
+        window.initLtReveals();
+      }
     }
 
     function showError(msg) {

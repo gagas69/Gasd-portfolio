@@ -351,3 +351,25 @@ function makeDraggable(el) {
    12. DA Navigation
    (Scrapbook retiré, navigation classique)
    ============================================= */
+
+/* --- INTERSECTION OBSERVER POUR LES RÉVÉLATIONS AU SCROLL --- */
+window.initLtReveals = function() {
+  const elements = document.querySelectorAll('.lt-reveal:not(.in-view)');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.05,
+    rootMargin: '0px 0px -30px 0px'
+  });
+  elements.forEach(el => observer.observe(el));
+};
+
+// Initialisation au chargement
+document.addEventListener('DOMContentLoaded', window.initLtReveals);
+window.initLtReveals();
+

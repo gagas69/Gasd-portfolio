@@ -54,29 +54,25 @@
        HERO SECTION
        ============================================= -->
   <section class="hero" id="hero">
-
-
     <!-- Grand logo centré -->
-    <img src="asset/logo vert.png" alt="GasdProduction" class="hero-logo" />
+    <img src="asset/logo vert.png" alt="GasdProduction" class="hero-logo" style="position: relative; z-index: 2;" />
 
     <!-- Sous-texte plus petit -->
-    <h1 class="hero-title" style="max-width: 450px; margin-left: auto; margin-right: auto;">
+    <h1 class="hero-title" style="max-width: 450px; margin-left: auto; margin-right: auto; position: relative; z-index: 2;">
       Production Vidéo &amp; Direction Artistique.
     </h1>
 
     <!-- Sous-titre -->
-    <p class="hero-subtitle">
+    <p class="hero-subtitle" style="position: relative; z-index: 2;">
       Je donne vie à vos idées à travers des productions visuelles
       qui captivent, inspirent et restent gravées en mémoire.
     </p>
 
     <!-- Boutons CTA -->
-    <div class="cta-group">
+    <div class="cta-group" style="position: relative; z-index: 2;">
       <a href="mailto:contact@gasdproduction.com" class="btn btn-primary">Me contacter</a>
       <a href="creations.html" class="btn btn-outline">Découvrir ↓</a>
     </div>
-
-
 
   </section>
   <!-- FIN HERO -->
@@ -122,6 +118,32 @@
         </p>
       </div>
 
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION FOCUS PROJET : SHOTV
+       ============================================= -->
+  <section class="section" id="focus-shotv" style="background: var(--color-bg-white); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <div class="section-header reveal">
+      <p class="section-label">Focus Projet</p>
+      <h2 class="section-title">shotv — Le Sport Amateur Diffusé.</h2>
+    </div>
+
+    <div class="focus-container reveal" style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns: 1fr 1fr; gap:60px; align-items:center;">
+      <div class="focus-text">
+        <h3 style="font-size:24px; font-weight:800; letter-spacing:-0.02em; margin-bottom:18px; color:var(--color-text);">La diffusion sportive réinventée.</h3>
+        <p style="font-size:16px; line-height:1.75; color:var(--color-text-secondary); margin-bottom:30px;">
+          Découvrez la vidéo de présentation complète de <strong>shotv</strong>, l'outil innovant qui permet aux clubs sportifs amateurs de diffuser leurs matchs en direct avec des affichages de scores et des widgets de qualité professionnelle.
+        </p>
+        <a href="projet-da.html?id=shotv" class="btn btn-primary" style="font-size:14px; padding:12px 24px;">Découvrir la charte graphique</a>
+      </div>
+      <div class="focus-video" style="border-radius:20px; overflow:hidden; background:#000; box-shadow: 0 20px 40px rgba(0,0,0,0.12); position:relative; aspect-ratio:16/9;">
+        <video controls poster="asset/dossier shotv/shotv-art.jpg" style="width:100%; height:100%; display:block; object-fit:cover;">
+          <source src="asset/dossier shotv/video pres short.mov" type="video/quicktime">
+          Votre navigateur ne supporte pas la lecture de la vidéo.
+        </video>
+      </div>
     </div>
   </section>
 
