@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /test-livres.html
+Disallow: /_sauvegarde/
 
 Sitemap: https://gasdprod.fr/sitemap.xml
