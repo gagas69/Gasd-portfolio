@@ -30,4 +30,4 @@ Branding complet pour une pizzeria sicilienne authentique.
 - **Design** : Figma, Illustrator, Premiere Pro.
 
 ---
-© 2026 Gaspard Degorre — [gasdproduction.com](mailto:gasdproduction@gmail.com)
+© 2026 Gaspard Degorre — [gasdprod.fr](https://gasdprod.fr)
