@@ -9,39 +9,36 @@
   <meta name="description"
     content="Découvrez GasdProduction, le studio de Gaspard Degorre. Expertise premium en réalisation vidéo, montage cinématographique et direction artistique digitale." />
   <link rel="canonical" href="https://gagas69.github.io/Gasd-portfolio/" />
-  
+
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gagas69.github.io/Gasd-portfolio/">
   <meta property="og:title" content="GasdProduction | Réalisation & DA">
-  <meta property="og:description" content="Portfolio créatif de Gaspard Degorre. Production vidéo & Direction Artistique au Canada.">
-  <meta property="og:image" content="https://gagas69.github.io/Gasd-portfolio/asset/hero-bg.png">
-  
+  <meta property="og:description"
+    content="Portfolio créatif de Gaspard Degorre. Production vidéo & Direction Artistique au Canada.">
+  <meta property="og:image" content="https://gagas69.github.io/Gasd-portfolio/asset/og-image.jpg">
+
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="GasdProduction">
   <meta name="twitter:description" content="Portfolio créatif de Gaspard Degorre.">
-  <meta name="twitter:image" content="https://gagas69.github.io/Gasd-portfolio/asset/hero-bg.png">
+  <meta name="twitter:image" content="https://gagas69.github.io/Gasd-portfolio/asset/og-image.jpg">
 
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261202f" />
 
 </head>
 
 <body>
 
   <!-- =============================================
-       NAVIGATION
+       NAVIGATION FLOTTANTE
        ============================================= -->
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav-logo">
-      <img src="asset/logo vert.png" alt="GasdProduction" />
-    </a>
-
+  <nav class="nav nav-hidden" id="nav">
     <ul class="nav-links">
       <li><a href="index.html" class="active">Accueil</a></li>
       <li><a href="creations.html">Créations</a></li>
       <li><a href="a-propos.html">À Propos</a></li>
-      <li><a href="mailto:contact@gasdproduction.com" class="nav-cta">Me contacter</a></li>
+      <li><a href="mailto:gasdproduction@gmail.com">Me contacter</a></li>
     </ul>
 
     <!-- Hamburger pour mobile -->
@@ -51,14 +48,58 @@
   </nav>
 
   <!-- =============================================
+       SECTION VIDÉO DE PRÉSENTATION (ACCUEIL 100VH)
+       ============================================= -->
+  <section class="video-hero-section" id="video-prez">
+    <div class="video-hero-media-wrapper">
+      <video id="prez-video" class="video-hero-media" playsinline autoplay muted loop preload="auto">
+        <source src="asset/web/video prez gasd.mp4" type="video/mp4" />
+        Votre navigateur ne prend pas en charge la vidéo HTML5.
+      </video>
+      <div class="video-hero-gradient"></div>
+    </div>
+
+    <!-- Contrôle Moderne du Son -->
+    <div class="video-sound-wrapper">
+      <button type="button" id="soundToggleBtn" class="sound-toggle-btn" aria-label="Activer ou couper le son">
+        <span class="sound-icon-wrapper">
+          <svg class="sound-icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span class="sound-wave-active" style="display: none;">
+            <span class="wave-bar bar-1"></span>
+            <span class="wave-bar bar-2"></span>
+            <span class="wave-bar bar-3"></span>
+            <span class="wave-bar bar-4"></span>
+          </span>
+        </span>
+        <span class="sound-label" id="soundLabel">Activer le son</span>
+      </button>
+    </div>
+
+    <!-- Indicateur de scroll invitant à descendre -->
+    <a href="#hero" class="video-scroll-indicator" aria-label="Découvrir le contenu">
+      <span>Découvrir</span>
+      <svg class="scroll-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="7 10 12 15 17 10"></polyline>
+      </svg>
+    </a>
+  </section>
+
+  <!-- =============================================
        HERO SECTION
        ============================================= -->
   <section class="hero" id="hero">
     <!-- Grand logo centré -->
-    <img src="asset/logo vert.png" alt="GasdProduction" class="hero-logo" style="position: relative; z-index: 2;" />
+    <img src="asset/logonoir2026.png" alt="GasdProduction" class="hero-logo" style="position: relative; z-index: 2;" />
 
     <!-- Sous-texte plus petit -->
-    <h1 class="hero-title" style="max-width: 450px; margin-left: auto; margin-right: auto; position: relative; z-index: 2;">
+    <h1 class="hero-title"
+      style="max-width: 450px; margin-left: auto; margin-right: auto; position: relative; z-index: 2;">
       Production Vidéo &amp; Direction Artistique.
     </h1>
 
@@ -70,79 +111,180 @@
 
     <!-- Boutons CTA -->
     <div class="cta-group" style="position: relative; z-index: 2;">
-      <a href="mailto:contact@gasdproduction.com" class="btn btn-primary">Me contacter</a>
-      <a href="creations.html" class="btn btn-outline">Découvrir ↓</a>
+      <a href="mailto:gasdproduction@gmail.com" class="btn btn-primary">Me contacter</a>
     </div>
 
   </section>
   <!-- FIN HERO -->
 
   <!-- =============================================
-       SECTION SERVICES (optionnelle, scroll)
+       SALUT, MOI C'EST GASPARD (mène à la page À propos)
        ============================================= -->
-  <section class="section" id="services">
-    <div class="section-header reveal">
-      <p class="section-label">Ce que je fais</p>
-      <h2 class="section-title">Mes domaines<br />d'expertise.</h2>
+  <section class="home-intro" id="qui-je-suis">
+    <div class="home-intro-text reveal">
+      <p class="page-hero-eyebrow">Qui je suis</p>
+      <h2 class="home-intro-title">Salut,<br>moi c'est Gaspard.</h2>
+      <p class="home-intro-lead">
+        Je filme, je monte et je crée des identités visuelles. Des mariages aux pubs, en passant par la nouvelle
+        image d'une ville, j'aime raconter des histoires qui ont de la gueule.
+      </p>
+      <a href="a-propos.html" class="home-intro-btn">
+        Découvrir qui je suis
+        <span class="home-intro-btn-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
+    <a href="a-propos.html" class="home-intro-photo reveal reveal-delay-1" aria-label="Découvrir qui je suis">
+      <img src="asset/IMG_0194.jpeg" alt="Portrait de Gaspard Degorre" loading="lazy" />
+    </a>
+  </section>
 
-    <!-- Grille 3 colonnes de services -->
-    <div
-      style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap:20px;">
+  <!-- =============================================
+       SECTION 1 — LES SERVICES
+       ============================================= -->
+  <section class="srv-section" id="services">
+    <div class="srv-inner reveal">
 
-      <!-- Service 1 -->
-      <div class="creation-card reveal reveal-delay-1" style="padding:36px; cursor:default;">
-        <div style="font-size:32px; margin-bottom:20px;">🎬</div>
-        <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em; margin-bottom:10px;">Production Vidéo</h3>
-        <p style="font-size:15px; line-height:1.7; color:var(--color-text-secondary);">
-          Clips musicaux, publicités, documentaires et films institutionnels avec une qualité cinématographique.
-        </p>
-      </div>
+      <div class="srv-layout">
 
-      <!-- Service 2 -->
-      <div class="creation-card reveal reveal-delay-2" style="padding:36px; cursor:default;">
-        <div style="font-size:32px; margin-bottom:20px;">🎨</div>
-        <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em; margin-bottom:10px;">Direction Artistique
-        </h3>
-        <p style="font-size:15px; line-height:1.7; color:var(--color-text-secondary);">
-          Conception visuelle, identité de marque, storyboard et direction de tournage.
-        </p>
-      </div>
+        <!-- COLONNE GAUCHE (Titre + Tabs + Carte) -->
+        <div class="srv-left-col">
+          <div class="srv-header">
+            <h2 class="srv-main-title">Les<br>services</h2>
+          </div>
 
-      <!-- Service 3 -->
-      <div class="creation-card reveal reveal-delay-3" style="padding:36px; cursor:default;">
-        <div style="font-size:32px; margin-bottom:20px;">✂️</div>
-        <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em; margin-bottom:10px;">Post-Production</h3>
-        <p style="font-size:15px; line-height:1.7; color:var(--color-text-secondary);">
-          Montage, étalonnage, motion design et sound design pour un rendu final impeccable.
-        </p>
+          <div class="srv-tabs">
+            <button class="srv-tab active" data-service="da">01-Direction artistique</button>
+            <button class="srv-tab" data-service="video">02-Vidéo</button>
+            <button class="srv-tab" data-service="comm">03-Com</button>
+          </div>
+
+          <a class="srv-card" id="srv-card" href="creations-da.html">
+            <div class="srv-card-left">
+              <p class="srv-card-label">Découvrez les<br><strong>Derniers<br>projets.</strong></p>
+              <p class="srv-card-project" id="srv-card-project"></p>
+              <div class="srv-dots" id="srv-dots"></div>
+            </div>
+            <div class="srv-card-right" id="srv-card-img"></div>
+          </a>
+        </div>
+
+        <!-- COLONNE DROITE (Grand Titre) -->
+        <div class="srv-right-col">
+          <div class="srv-big-title" id="srv-big-title">
+            <span>Direction</span>
+            <span>artistique.</span>
+          </div>
+        </div>
+
       </div>
 
     </div>
   </section>
 
   <!-- =============================================
-       SECTION FOCUS PROJET : SHOTV
+       SECTION 2 — SOURIEZ, VOUS ÊTES FILMÉS
        ============================================= -->
-  <section class="section" id="focus-shotv" style="background: var(--color-bg-white); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
-    <div class="section-header reveal">
-      <p class="section-label">Focus Projet</p>
-      <h2 class="section-title">shotv — Le Sport Amateur Diffusé.</h2>
-    </div>
+  <section class="film-section" id="film-section">
+    <div class="film-inner">
+      <h2 class="film-title reveal">Souriez,<br>vous êtes filmés.</h2>
 
-    <div class="focus-container reveal" style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns: 1fr 1fr; gap:60px; align-items:center;">
-      <div class="focus-text">
-        <h3 style="font-size:24px; font-weight:800; letter-spacing:-0.02em; margin-bottom:18px; color:var(--color-text);">La diffusion sportive réinventée.</h3>
-        <p style="font-size:16px; line-height:1.75; color:var(--color-text-secondary); margin-bottom:30px;">
-          Découvrez la vidéo de présentation complète de <strong>shotv</strong>, l'outil innovant qui permet aux clubs sportifs amateurs de diffuser leurs matchs en direct avec des affichages de scores et des widgets de qualité professionnelle.
-        </p>
-        <a href="projet-da.html?id=shotv" class="btn btn-primary" style="font-size:14px; padding:12px 24px;">Découvrir la charte graphique</a>
+      <div class="film-content reveal">
+        <!-- Grand rectangle vert avec un extrait du Grand Concert -->
+        <div class="film-visual">
+          <video class="film-visual-img" src="asset/apercus/film/film-concert.mp4" poster="asset/apercus/film/film-concert.jpg"
+            muted loop playsinline autoplay preload="metadata" aria-label="Extrait de l'aftermovie du Grand Concert"></video>
+          <span class="film-chip">Le Grand Concert, aftermovie</span>
+        </div>
+
+        <!-- Texte descriptif + rectangle rose avec une image en dessous -->
+        <div class="film-text">
+          <p>Du film de mariage à la publicité télévisée, je donne vie à vos projets. Mon approche allie direction
+            artistique et maîtrise technique pour capturer chaque instant, qu'il soit intime ou grand public.</p>
+          <a href="projets.html?filtre=video" class="film-cta">Voir les créations vidéo
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </a>
+
+          <div class="film-visual-small">
+            <img src="asset/apercus/film/film-bongusto.jpg" alt="Tournage de la pub Bon Gusto pour Da Adamo" loading="lazy">
+            <span class="film-chip">Bon Gusto, pub pour Da Adamo</span>
+          </div>
+        </div>
       </div>
-      <div class="focus-video" style="border-radius:20px; overflow:hidden; background:#000; box-shadow: 0 20px 40px rgba(0,0,0,0.12); position:relative; aspect-ratio:16/9;">
-        <video controls poster="asset/dossier shotv/shotv-art.jpg" style="width:100%; height:100%; display:block; object-fit:cover;">
-          <source src="asset/dossier shotv/video pres short.mov" type="video/quicktime">
-          Votre navigateur ne supporte pas la lecture de la vidéo.
-        </video>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 3 — FAITES DU BRUIT, ON GÈRE L'ÉCHO
+       ============================================= -->
+  <section class="comm-section" id="comm-section">
+    <div class="comm-inner">
+      <h2 class="comm-title reveal">Faites du bruit,<br>on gère l'écho.</h2>
+
+      <!-- 3 cartes avec de vrais projets : logos, planning, posts -->
+      <div class="comm-cards reveal">
+
+        <div class="comm-card comm-card-green">
+          <div class="comm-white-box comm-logos">
+            <div class="comm-logo"><img src="asset/apercus/logos/wimereux.png" alt="Logo Ville de Wimereux" loading="lazy"></div>
+            <div class="comm-logo comm-logo-fill"><img src="asset/apercus/logos/piko.png" alt="Logo Piko" loading="lazy"></div>
+            <div class="comm-logo"><img src="asset/apercus/logos/bongusto.png" alt="Logo Bon Gusto" loading="lazy"></div>
+            <div class="comm-logo comm-logo-fill"><img src="asset/apercus/logos/shotv.png" alt="Logo shotv" loading="lazy"></div>
+            <div class="comm-logo"><img src="asset/apercus/logos/pilot.png" alt="Logo Pilot" loading="lazy"></div>
+            <div class="comm-logo comm-logo-dark"><img src="asset/apercus/logos/mursmurs.png" alt="Logo Murs Murs" loading="lazy"></div>
+          </div>
+          <div class="comm-card-text">
+            <h4>Identité visuelle<br>& Branding</h4>
+            <p>Création de logos, choix des couleurs, charte graphique complète et direction artistique.</p>
+          </div>
+        </div>
+
+        <div class="comm-card comm-card-pink">
+          <div class="comm-white-box comm-plan" aria-label="Exemple de planning de publication">
+            <div class="comm-plan-head">
+              <span>Planning</span>
+              <span class="comm-plan-month">Juillet</span>
+            </div>
+            <div class="comm-plan-days">
+              <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+            </div>
+            <div class="comm-plan-grid">
+              <span></span><span class="is-post"><img src="asset/apercus/com-post2.jpg" alt="" loading="lazy"></span><span></span><span class="is-story"></span><span></span><span class="is-post"><img src="asset/apercus/com-post3.jpg" alt="" loading="lazy"></span><span></span>
+              <span class="is-story"></span><span></span><span class="is-post"><img src="asset/apercus/da-concert.jpg" alt="" loading="lazy"></span><span></span><span class="is-reel"></span><span></span><span class="is-story"></span>
+              <span></span><span class="is-reel"></span><span></span><span class="is-post is-today"><img src="asset/apercus/com-story1.jpg" alt="" loading="lazy"></span><span class="is-story"></span><span></span><span></span>
+            </div>
+            <div class="comm-plan-legend">
+              <span><i class="dot-post"></i>Post</span><span><i class="dot-story"></i>Story</span><span><i class="dot-reel"></i>Reel</span>
+            </div>
+          </div>
+          <div class="comm-card-text">
+            <h4>Stratégie &<br>Planification</h4>
+            <p>Élaboration de la stratégie de communication et création des plannings de publication.</p>
+          </div>
+        </div>
+
+        <div class="comm-card comm-card-blue">
+          <div class="comm-white-box comm-posts">
+            <img src="asset/apercus/com-post2.jpg" alt="Post Instagram du Grand Concert" class="comm-post comm-post-1" loading="lazy">
+            <img src="asset/apercus/com-shotv1.jpg" alt="Visuel de campagne shotv" class="comm-post comm-post-2" loading="lazy">
+            <img src="asset/apercus/da-wimereux.jpg" alt="Affiche feu d'artifice de Wimereux" class="comm-post comm-post-3" loading="lazy">
+          </div>
+          <div class="comm-card-text">
+            <h4>Création de contenu</h4>
+            <p>Design des posts pour vos réseaux sociaux (Instagram, etc.) prêts à être publiés.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Texte descriptif -->
+      <div class="comm-text reveal">
+        <p>Pourquoi jongler entre plusieurs agences quand vous pouvez tout centraliser ? De la feuille blanche jusqu'au
+          final, je conçois et pilote l'intégralité de votre stratégie de communication. L'objectif ? Une image
+          cohérente, percutante et qui vous ressemble.</p>
       </div>
     </div>
   </section>
@@ -153,7 +295,7 @@
   <footer class="footer">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="asset/logoblanc.png" alt="GasdProduction" />
+        <img src="asset/logoblanc-nav.png" alt="GasdProduction" />
         <p>Production Vidéo & Direction Artistique.<br />Donnons vie à vos idées.</p>
       </div>
 
@@ -169,7 +311,7 @@
       <nav class="footer-nav">
         <h4>Contact</h4>
         <ul>
-          <li><a href="mailto:contact@gasdproduction.com">contact@gasdproduction.com</a></li>
+          <li><a href="mailto:gasdproduction@gmail.com">gasdproduction@gmail.com</a></li>
           <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li>
         </ul>
@@ -178,11 +320,10 @@
 
     <div class="footer-bottom">
       <span>© 2026 GasdProduction. Tous droits réservés.</span>
-      <span>Fait avec ♥ par Gaspard Degorre</span>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261202f"></script>
 </body>
 
 </html>

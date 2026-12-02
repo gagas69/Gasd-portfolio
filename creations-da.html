@@ -6,69 +6,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Meta SEO -->
   <title>Direction Artistique & Brand Design | GasdProduction</title>
-  <meta name="description" content="Découvrez une approche éditoriale de la direction artistique. Design graphique, identités visuelles et concepts créatifs." />
+  <meta name="description"
+    content="Découvrez une approche éditoriale de la direction artistique. Design graphique, identités visuelles et concepts créatifs." />
   <link rel="canonical" href="https://gagas69.github.io/Gasd-portfolio/creations-da.html" />
-  
+
   <!-- Open Graph -->
   <meta property="og:title" content="Direction Artistique | GasdProduction">
   <meta property="og:description" content="Concepts créatifs et identités de marque.">
   <meta property="og:url" content="https://gagas69.github.io/Gasd-portfolio/creations-da.html">
 
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261202f" />
   <style>
     .da-list-section {
       padding: 0 48px 120px;
       max-width: 1200px;
       margin: 0 auto;
     }
-    
+
     .project-list-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 48px;
     }
-    
+
     @media (min-width: 769px) {
       .project-list-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 80px 48px;
       }
+
       /* Effet asymétrique Premium : un projet sur trois en pleine largeur */
       .project-thumb-card:nth-child(3n+1) {
         grid-column: span 2;
       }
+
       .project-thumb-card:nth-child(3n+1) .thumb-image {
         aspect-ratio: 21/9;
       }
     }
-    
+
     .project-thumb-card {
       display: flex;
       flex-direction: column;
       text-decoration: none;
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    
+
     .thumb-image {
       width: 100%;
       aspect-ratio: 16/10;
-      border-radius: 20px;
+      border-radius: var(--radius-card);
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
       margin-bottom: 20px;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    
+
     .project-thumb-card:hover .thumb-image {
       transform: scale(1.015);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
     }
-    
+
     .thumb-title {
       font-size: 24px;
       font-weight: 800;
@@ -76,7 +79,7 @@
       margin-bottom: 6px;
       letter-spacing: -0.02em;
     }
-    
+
     .thumb-tag {
       display: inline-block;
       align-self: flex-start;
@@ -85,12 +88,12 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--color-text-secondary);
-      background: rgba(0,0,0,0.04);
+      background: rgba(0, 0, 0, 0.04);
       padding: 4px 10px;
       border-radius: 100px;
       margin-bottom: 12px;
     }
-    
+
     .project-thumb-card p {
       font-size: 15px;
       line-height: 1.6;
@@ -105,39 +108,77 @@
 
   <!-- NAVIGATION -->
   <nav class="nav" id="nav">
-    <a href="index.html" class="nav-logo">
-      <img src="asset/logo vert.png" alt="GasdProduction" />
+    <a href="index.html" class="nav-logo" aria-label="Accueil GasdProduction">
+      <img src="asset/logonoir-nav.png" alt="GasdProduction" />
     </a>
 
-    <ul class="nav-links">
-      <li><a href="index.html">Accueil</a></li>
-      <li><a href="creations.html" class="active">Créations</a></li>
-      <li><a href="a-propos.html">À Propos</a></li>
-      <li><a href="mailto:contact@gasdproduction.com" class="nav-cta">Me contacter</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="creations.html" class="active">Créations</a></li>
+        <li><a href="a-propos.html">À Propos</a></li>
+      </ul>
 
-    <button class="nav-hamburger" aria-label="Menu" id="hamburger">
-      <span></span><span></span><span></span>
-    </button>
+      <a href="mailto:gasdproduction@gmail.com" class="nav-cta">Me contacter</a>
+
+      <button class="nav-hamburger" aria-label="Menu" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
   <!-- PAGE HERO -->
   <div class="page-hero">
-    <a href="creations.html" style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--color-text-secondary); text-transform: uppercase; margin-bottom: 32px; display: inline-block; text-decoration: none;">← Retour aux dossiers</a>
+    <a href="creations.html"
+      style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--color-text-secondary); text-transform: uppercase; margin-bottom: 32px; display: inline-block; text-decoration: none;">←
+      Retour aux dossiers</a>
     <h1 class="page-hero-title">Direction Artistique.</h1>
     <p class="page-hero-subtitle">
-      Identité visuelle, recherche de concept et design de plateaux. Voici tous les projets sur lesquels j'ai travaillé la DA globale.
+      Identité visuelle, recherche de concept et design de plateaux. Voici tous les projets sur lesquels j'ai travaillé
+      la DA globale.
     </p>
   </div>
 
   <!-- GRILLE DES PROJETS DA -->
   <section class="da-list-section">
     <div class="project-list-grid" id="da-grid">
-      
+
+      <!-- CARTE : VILLE DE WIMEREUX -->
+      <a href="projet-da.html?id=wimereux" class="project-thumb-card lt-reveal" style="text-decoration: none;">
+        <div class="thumb-image"
+          style="background-image: url('asset/apercus/cartes/wimereux-logo-large.jpg'); background-size: cover; background-position: center; position: relative;">
+          <span
+            style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">🌊
+            Rebranding</span>
+        </div>
+        <h3 class="thumb-title">Ville de Wimereux</h3>
+        <span class="thumb-tag">Identité 360° & Charte Graphique</span>
+        <p>Refonte totale de l'identité visuelle de la ville. Logotype, charte graphique statutaire, et gabarits de
+          communication print/digitaux.</p>
+      </a>
+
+      <!-- CARTE : LE GRAND CONCERT -->
+      <a href="projet-da.html?id=concert" class="project-thumb-card lt-reveal lt-delay-1"
+        style="text-decoration: none;">
+        <div class="thumb-image"
+          style="background-image: url('asset/apercus/cartes/concert-logo-large.jpg'); background-size: cover; background-position: center; position: relative;">
+          <span
+            style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">🎉
+            Événementiel</span>
+        </div>
+        <h3 class="thumb-title">Le Grand Concert</h3>
+        <span class="thumb-tag">DA Globale & Vidéo</span>
+        <p>Création de l'identité visuelle 360°, supports réseaux sociaux, signalétique et aftermovie pour l'événement
+          de Vermelles.</p>
+      </a>
+
       <!-- CARTE : SHOTV -->
       <a href="projet-da.html?id=shotv" class="project-thumb-card lt-reveal" style="text-decoration: none;">
-        <div class="thumb-image" style="background-image: url('asset/dossier shotv/shotv-art.jpg'); background-size: cover; background-position: center; position: relative;">
-          <span style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">📺 Brand Design</span>
+        <div class="thumb-image"
+          style="background-image: url('asset/apercus/cartes/shotv-logo-large.jpg'); background-size: cover; background-position: center; position: relative;">
+          <span
+            style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">📺
+            Brand Design</span>
         </div>
         <h3 class="thumb-title">shotv</h3>
         <span class="thumb-tag">Diffusion Sportive Amateur</span>
@@ -146,28 +187,39 @@
 
       <!-- CARTE : PIKO -->
       <a href="projet-da.html?id=piko" class="project-thumb-card lt-reveal" style="text-decoration: none;">
-        <div class="thumb-image" style="background-image: url('asset/dossier piko/piko logo grabd-01.png'); background-size: cover; background-position: center; position: relative;">
-          <span style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">🎮 Mobile Game</span>
+        <div class="thumb-image"
+          style="background-image: url('asset/apercus/cartes/piko-logo-large.jpg'); background-size: cover; background-position: center; position: relative;">
+          <span
+            style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">🎮
+            Mobile Game</span>
         </div>
         <h3 class="thumb-title">Piko</h3>
         <span class="thumb-tag">Application de jeux de soirée</span>
-        <p>Design et développement d'une application sociale dynamique avec 7 modes de jeux et plus de 700 questions.</p>
+        <p>Design et développement d'une application sociale dynamique avec 7 modes de jeux et plus de 700 questions.
+        </p>
       </a>
 
       <!-- CARTE : PILOT -->
       <a href="projet-da.html?id=pilot" class="project-thumb-card lt-reveal lt-delay-1" style="text-decoration: none;">
-        <div class="thumb-image" style="background-image: url('asset/dossier pilot/Design sans titre.png'); background-size: cover; background-position: center; position: relative;">
-          <span style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">📱 Product Design</span>
+        <div class="thumb-image"
+          style="background-image: url('asset/apercus/cartes/pilot-logo-large.jpg'); background-size: cover; background-position: center; position: relative;">
+          <span
+            style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">📱
+            Product Design</span>
         </div>
         <h3 class="thumb-title">Pilot</h3>
         <span class="thumb-tag">App de gestion freelance</span>
-        <p>Conception d'une application tout-en-un pour simplifier le quotidien administratif des créateurs indépendants.</p>
+        <p>Conception d'une application tout-en-un pour simplifier le quotidien administratif des créateurs
+          indépendants.</p>
       </a>
 
       <!-- CARTE : MURS MURS -->
       <a href="projet-da.html?id=mursmurs" class="project-thumb-card lt-reveal" style="text-decoration: none;">
-        <div class="thumb-image" style="background-image: url('asset/murs. murs/charte graphique murs murs-03.png'); background-size: cover; background-position: center; position: relative;">
-          <span style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">🏠 Média</span>
+        <div class="thumb-image"
+          style="background-image: url('asset/web/murs. murs/charte graphique murs murs-03.png'); background-size: cover; background-position: center; position: relative;">
+          <span
+            style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">🏠
+            Média</span>
         </div>
         <h3 class="thumb-title">Murs Murs</h3>
         <span class="thumb-tag">Média Architecture & Design</span>
@@ -176,8 +228,11 @@
 
       <!-- CARTE : DA ADAMO -->
       <a href="projet-da.html?id=adamo" class="project-thumb-card lt-reveal lt-delay-1" style="text-decoration: none;">
-        <div class="thumb-image" style="background-image: url('asset/dossier da adamo/Mockup flyer.png'); background-size: cover; background-position: center; position: relative;">
-          <span style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">🎥 Identité 360°</span>
+        <div class="thumb-image"
+          style="background-image: url('asset/web/dossier da adamo/Mockup flyer.jpg'); background-size: cover; background-position: center; position: relative;">
+          <span
+            style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">🎥
+            Identité 360°</span>
         </div>
         <h3 class="thumb-title">Da Adamo</h3>
         <span class="thumb-tag">Pizzeria & Épicerie</span>
@@ -186,15 +241,18 @@
 
       <!-- CARTE : OAGC -->
       <a href="projet-da.html?id=oagc" class="project-thumb-card lt-reveal" style="text-decoration: none;">
-        <div class="thumb-image" style="background-image: url('asset/oagc/affiche .png'); background-size: cover; background-position: center; position: relative;">
-          <span style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">📷 Concept</span>
+        <div class="thumb-image"
+          style="background-image: url('asset/apercus/cartes/oagc-logo-large.jpg'); background-size: cover; background-position: center; position: relative;">
+          <span
+            style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">📷
+            Concept</span>
         </div>
         <h3 class="thumb-title">Observatoire du Gros Cerveau</h3>
         <span class="thumb-tag">OAGC / Identité Visuelle</span>
         <p>Refonte UX et identité graphique de l'observatoire astronomique (projet fictif/école).</p>
       </a>
 
-      <!-- Les projets Firebase seront injectés ici -->
+      <!-- Les nouveaux projets Firebase seront injectés ici en dessous automatiquement -->
     </div>
   </section>
 
@@ -202,7 +260,7 @@
   <footer class="footer">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="asset/logoblanc.png" alt="GasdProduction" />
+        <img src="asset/logoblanc-nav.png" alt="GasdProduction" />
         <p>Production Vidéo & Direction Artistique.<br />Donnons vie à vos idées.</p>
       </div>
       <nav class="footer-nav">
@@ -216,7 +274,7 @@
       <nav class="footer-nav">
         <h4>Contact</h4>
         <ul>
-          <li><a href="mailto:contact@gasdproduction.com">contact@gasdproduction.com</a></li>
+          <li><a href="mailto:gasdproduction@gmail.com">gasdproduction@gmail.com</a></li>
           <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li>
         </ul>
@@ -224,11 +282,10 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 GasdProduction. Tous droits réservés.</span>
-      <span>Fait avec ♥ par Gaspard Degorre</span>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261202f"></script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
@@ -255,6 +312,12 @@
 
         querySnapshot.forEach((docSnap) => {
           const data = docSnap.data();
+
+          // FILTRE MAGIQUE : Ignore le projet de test !
+          if (data.titre === 'Test DA Project' || data.tag === 'Test Client') {
+            return;
+          }
+
           if (data.type === 'da' || (data.folder === 'da' && data.type !== 'video')) {
             const card = document.createElement('a');
             card.className = 'project-thumb-card lt-reveal';
@@ -280,8 +343,7 @@
             grid.appendChild(card);
           }
         });
-        
-        // Ré-initialise le scroll reveal pour les cartes dynamically chargées
+
         if (window.initLtReveals) {
           window.initLtReveals();
         }

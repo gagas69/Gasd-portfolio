@@ -4,3 +4,32 @@ node_modules/
 *.log
 .gemini/
 asset/dossier da adamo/BonGusto - Pasta Con Sarde (Da Adamo).mov
+_sauvegarde/
+
+# Originaux lourds gardés seulement sur l'ordi (le site utilise les versions de asset/web/)
+_sauvegarde/
+*.mov
+*.ai
+*.eps
+/asset/Wimereux/01_Charte_Graphique.pdf
+/asset/Wimereux/Exemple en réel.pdf
+/asset/Wimereux/Exemple_Facebook.png
+/asset/Wimereux/affiche-06.png
+/asset/Wimereux/affiche-07.png
+/asset/Wimereux/affiche-08.png
+/asset/Wimereux/affiche_Plan de travail 1-05.png
+/asset/Wimereux/dossier sans titre/affiche-06.png
+/asset/Wimereux/dossier sans titre/affiche-07.png
+/asset/Wimereux/dossier sans titre/affiche-08.png
+/asset/Wimereux/dossier sans titre/affiche_Plan de travail 1-05.png
+/asset/Wimereux/dossier sans titre/affiche_Plan de travail 1-10.png
+/asset/Wimereux/dossier sans titre/affiche_Plan de travail 1-11.png
+/asset/Wimereux/dossier sans titre/affiche_Plan de travail 1-12.png
+/asset/Wimereux/video Wimereux.mp4
+/asset/concert/post-01.png
+/asset/concert/post-02.png
+/asset/concert/post-03.png
+/asset/dossier shotv/DSC09710.JPG
+/asset/logovideointrosite.mp4
+/asset/oagc/Identité visuel.pdf
+/asset/video prez gasd.mp4

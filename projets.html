@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Meta SEO -->
+  <title>Tous les projets | GasdProduction</title>
+  <meta name="description"
+    content="Explorez les projets de réalisation vidéo et les concepts de direction artistique de Gaspard Degorre." />
+  <link rel="canonical" href="https://gagas69.github.io/Gasd-portfolio/projets.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Portfolio Créations | GasdProduction">
+  <meta property="og:description" content="Showcase des projets vidéo et identités visuelles par Gaspard Degorre.">
+  <meta property="og:url" content="https://gagas69.github.io/Gasd-portfolio/creations.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=20261202f" />
+  <link rel="stylesheet" href="css/coverflow.css?v=20261202f" />
+  <link rel="stylesheet" href="css/projets.css?v=20261202f" />
+
+  <style>
+    /* Nouveaux styles pour les lecteurs vidéo intégrés dans la grille */
+    .video-card-wrapper {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 30px;
+    }
+
+    .video-iframe-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      /* 16:9 Aspect Ratio */
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius-card);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+      background: #000;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .video-iframe-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    .video-iframe-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Option pour mettre une vidéo en pleine largeur (comme Wimereux) */
+    .hero-video {
+      grid-column: span 1;
+    }
+
+    @media (min-width: 769px) {
+      .hero-video {
+        grid-column: span 2;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =============================================
+       NAVIGATION FLOTTANTE FIXE
+       ============================================= -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo" aria-label="Accueil GasdProduction">
+      <img src="asset/logonoir-nav.png" alt="GasdProduction" />
+    </a>
+
+    <!-- On groupe les liens et le bouton à droite -->
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="creations.html" class="active">Créations</a></li>
+        <li><a href="a-propos.html">À Propos</a></li>
+      </ul>
+
+      <a href="mailto:gasdproduction@gmail.com" class="nav-cta">Me contacter</a>
+
+      <button class="nav-hamburger" aria-label="Menu" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =============================================
+       TOUS LES PROJETS
+       ============================================= -->
+  <div class="pj-head">
+    <a href="creations.html" class="pj-back">← Créations</a>
+    <h1 class="pj-title">Tous les projets.</h1>
+    <p class="pj-sub">Choisissez ce que vous voulez regarder. <span id="pjCount"></span></p>
+
+    <div class="cf-filters pj-filters" role="tablist">
+      <button class="cf-filter active" data-filter="all" role="tab" aria-selected="true">Tout</button>
+      <button class="cf-filter" data-filter="da" role="tab" aria-selected="false">Direction artistique</button>
+      <button class="cf-filter" data-filter="video" role="tab" aria-selected="false">Vidéo</button>
+    </div>
+  </div>
+
+  <section class="pj-grid" id="pjGrid" aria-live="polite"></section>
+
+  <!-- =============================================
+       MODAL D'AFFICHAGE DU DOSSIER
+       ============================================= -->
+  <div class="project-modal" id="projectModal">
+    <div class="modal-backdrop" onclick="closeFolder()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Titre</h2>
+        <button class="modal-close" onclick="closeFolder()" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Le contenu du dossier s'injecte ici via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       CTA CONTACT
+       ============================================= -->
+  <section class="section" style="padding-top:0; text-align:center;">
+    <div class="reveal">
+      <p
+        style="font-size:14px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-text-secondary); margin-bottom:20px;">
+        Un projet en tête ?</p>
+      <h2
+        style="font-size:clamp(32px,5vw,60px); font-weight:900; letter-spacing:-0.04em; margin-bottom:32px; line-height:1.1;">
+        Parlons-en.</h2>
+      <a href="mailto:gasdproduction@gmail.com" class="btn btn-primary" style="font-size:17px; padding:18px 40px;">Me
+        contacter</a>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="asset/logoblanc-nav.png" alt="GasdProduction" />
+        <p>Production Vidéo & Direction Artistique.<br />Donnons vie à vos idées.</p>
+      </div>
+      <nav class="footer-nav">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="creations.html">Créations</a></li>
+          <li><a href="a-propos.html">À Propos</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:gasdproduction@gmail.com">gasdproduction@gmail.com</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GasdProduction. Tous droits réservés.</span>
+    </div>
+  </footer>
+
+  <!-- Fichier JS Principal -->
+  <script src="js/main.js?v=20261202f"></script>
+  <script src="js/projets-data.js?v=20261202f"></script>
+  <script src="js/projets-grid.js?v=20261202f"></script>
+
+  <!-- =============================================
+       CHARGEMENT DYNAMIQUE DEPUIS FIREBASE
+       ============================================= -->
+  <script type="module">
+    /* Récupère les vidéos ajoutées via admin.html et prévient la page */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAGgdg-NMTgWYuoVvGjYpCKzxiH8AkcD_M",
+      authDomain: "gasd-c41ca.firebaseapp.com",
+      projectId: "gasd-c41ca",
+      storageBucket: "gasd-c41ca.firebasestorage.app",
+      messagingSenderId: "606280464457",
+      appId: "1:606280464457:web:d2372ab12f4ad179a56798",
+      measurementId: "G-DWG90Y3W1H"
+    };
+
+    try {
+      const db = getFirestore(initializeApp(firebaseConfig));
+      const snap = await getDocs(query(collection(db, "creations"), orderBy("dateAdded", "desc")));
+      const videos = [];
+      snap.forEach(d => {
+        const data = d.data();
+        const folder = ['pubs', 'mariage'].includes(data.folder) ? 'video' : data.folder;
+        if (data.type !== 'da' && folder === 'video' && data.youtubeId && data.youtubeId.trim()) {
+          videos.push({
+            youtube: data.youtubeId.trim(),
+            title: data.titre || 'Sans titre',
+            tag: data.artiste || 'GasdProduction',
+            desc: data.description ? data.description.slice(0, 160) : ''
+          });
+        }
+      });
+      if (window.gasdMergeVideos && window.gasdMergeVideos(videos) > 0) {
+        document.dispatchEvent(new CustomEvent('gasd:projects-updated'));
+      }
+    } catch (e) {
+      console.warn("Firebase indisponible, on garde les projets de base.", e);
+    }
+  </script>
+</body>
+
+</html>

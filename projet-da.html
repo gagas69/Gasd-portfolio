@@ -1,348 +1,35 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Détails du Projet | GasdProduction</title>
-  <meta name="description" content="Étude de cas et analyse détaillée des projets de réalisation et direction artistique par GasdProduction." />
+  <meta name="description"
+    content="Étude de cas et analyse détaillée des projets de réalisation et direction artistique par GasdProduction." />
   <link rel="canonical" href="https://gagas69.github.io/Gasd-portfolio/projet-da.html" />
-  
+
   <!-- Open Graph -->
   <meta property="og:title" content="Étude de cas | GasdProduction">
   <meta property="og:description" content="Analyse et coulisses de mes projets créatifs.">
   <meta property="og:url" content="https://gagas69.github.io/Gasd-portfolio/projet-da.html">
 
-  <link rel="stylesheet" href="css/style.css" />
-
-  <style>
-
-    /* ===== HERO ===== */
-    .da-project-hero {
-      position: relative;
-      min-height: 70vh;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
-
-    .da-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      transition: transform 6s ease;
-    }
-    .da-project-hero:hover .da-hero-bg { transform: scale(1.04); }
-
-    .da-hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(0,0,0,0.05) 0%,
-        rgba(0,0,0,0.15) 40%,
-        rgba(0,0,0,0.72) 100%
-      );
-    }
-
-    .da-hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 60px 64px 80px;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .da-back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: rgba(255,255,255,0.8);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 32px;
-      transition: color 0.2s, gap 0.2s;
-    }
-    .da-back-link:hover { color: white; gap: 12px; }
-    .da-back-link::before { content: '←'; font-size: 16px; }
-
-    .da-hero-tag {
-      display: inline-block;
-      padding: 6px 14px;
-      background: rgba(255,255,255,0.18);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 100px;
-      font-size: 12px;
-      font-weight: 700;
-      color: rgba(255,255,255,0.9);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-
-    .da-hero-title {
-      font-size: clamp(36px, 6.5vw, 88px);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1.0;
-      color: white;
-      max-width: 800px;
-      text-shadow: 0 2px 30px rgba(0,0,0,0.25);
-      animation: fadeInUp 0.7s ease both;
-    }
-
-    /* ===== BODY CONTENT ===== */
-    .da-body {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 80px 64px 120px;
-    }
-
-    /* Description + meta en deux colonnes */
-    .da-intro {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 80px;
-      align-items: start;
-      margin-bottom: 80px;
-    }
-
-    .da-description {
-      font-size: clamp(16px, 2vw, 20px);
-      font-weight: 400;
-      line-height: 1.8;
-      color: var(--color-text);
-    }
-
-    .da-meta {
-      background: var(--color-bg-white);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
-      position: sticky;
-      top: 100px;
-    }
-
-    .da-meta-row {
-      margin-bottom: 24px;
-    }
-    .da-meta-row:last-child { margin-bottom: 0; }
-
-    .da-meta-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-text-secondary);
-      margin-bottom: 6px;
-    }
-
-    .da-meta-value {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--color-text);
-    }
-
-    .da-meta-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 22px;
-      background: var(--color-text);
-      color: white;
-      border-radius: var(--radius-pill);
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: opacity 0.2s, transform 0.2s;
-      width: 100%;
-      justify-content: center;
-      margin-top: 8px;
-    }
-    .da-meta-link:hover { opacity: 0.8; transform: translateY(-2px); }
-
-    /* ===== PHOTO GALLERY ===== */
-    .da-gallery-title {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-text-secondary);
-      margin-bottom: 28px;
-    }
-
-    .da-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
-    }
-
-    .da-gallery-img {
-      width: 100%;
-      aspect-ratio: 4/3;
-      object-fit: cover;
-      border-radius: var(--radius-md);
-      background: #e8e8ed;
-      transition: transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1), box-shadow 0.3s;
-      cursor: zoom-in;
-      display: block;
-    }
-    .da-gallery-img:hover {
-      transform: scale(1.02);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-    }
-
-    /* First image takes 2 columns */
-    .da-gallery-img:first-child {
-      grid-column: 1 / -1;
-      aspect-ratio: 16/7;
-    }
-
-    /* Gradient placeholder if no photo */
-    .da-gallery-placeholder {
-      width: 100%;
-      aspect-ratio: 16/7;
-      border-radius: var(--radius-md);
-      grid-column: 1 / -1;
-    }
-
-    /* ===== LIGHTBOX ===== */
-    .da-lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background: rgba(0,0,0,0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-    .da-lightbox.open { opacity: 1; visibility: visible; }
-
-    .da-lightbox img {
-      max-width: 100%;
-      max-height: 90vh;
-      border-radius: var(--radius-md);
-      box-shadow: 0 40px 100px rgba(0,0,0,0.5);
-      object-fit: contain;
-      transform: scale(0.95);
-      transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
-    }
-    .da-lightbox.open img { transform: scale(1); }
-
-    .da-lightbox-close {
-      position: absolute;
-      top: 24px; right: 24px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: white;
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      font-size: 18px;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: background 0.2s;
-    }
-    .da-lightbox-close:hover { background: rgba(255,255,255,0.22); }
-
-    .da-lightbox-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: white;
-      width: 52px; height: 52px;
-      border-radius: 50%;
-      font-size: 20px;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: background 0.2s;
-    }
-    .da-lightbox-nav:hover { background: rgba(255,255,255,0.22); }
-    .da-lightbox-nav.prev { left: 24px; }
-    .da-lightbox-nav.next { right: 24px; }
-
-    /* ===== LOADING / ERROR ===== */
-    .da-loading {
-      min-height: 60vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 16px;
-      color: var(--color-text-secondary);
-    }
-
-    .da-spinner {
-      width: 40px; height: 40px;
-      border: 3px solid rgba(0,0,0,0.1);
-      border-top-color: var(--color-text);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ===== CTA NEXT PROJECTS ===== */
-    .da-cta {
-      text-align: center;
-      padding: 60px 0 0;
-      border-top: 1.5px solid var(--color-border);
-      margin-top: 80px;
-    }
-    .da-cta p {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-text-secondary);
-      margin-bottom: 20px;
-    }
-    .da-cta h2 {
-      font-size: clamp(28px, 4vw, 52px);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      margin-bottom: 32px;
-    }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 900px) {
-      .da-intro { grid-template-columns: 1fr; gap: 40px; }
-      .da-meta { position: static; }
-      .da-hero-content, .da-body { padding-left: 28px; padding-right: 28px; }
-    }
-
-    @media (max-width: 600px) {
-      .da-gallery { grid-template-columns: 1fr; }
-      .da-gallery-img:first-child { aspect-ratio: 4/3; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css?v=20261202f" />
 </head>
+
 <body>
 
   <!-- ===== NAV ===== -->
   <nav class="nav" id="nav">
-    <a href="index.html" class="nav-logo">
-      <img src="asset/logo vert.png" alt="GasdProduction" />
+    <a href="index.html" class="nav-logo" aria-label="Accueil GasdProduction">
+      <img src="asset/logonoir-nav.png" alt="GasdProduction" />
     </a>
     <ul class="nav-links">
       <li><a href="index.html">Accueil</a></li>
       <li><a href="creations.html" class="active">Créations</a></li>
       <li><a href="a-propos.html">À Propos</a></li>
-      <li><a href="mailto:contact@gasdproduction.com" class="nav-cta">Me contacter</a></li>
     </ul>
+    <a href="mailto:gasdproduction@gmail.com" class="nav-cta">Me contacter</a>
     <button class="nav-hamburger" aria-label="Menu" id="hamburger">
       <span></span><span></span><span></span>
     </button>
@@ -368,7 +55,7 @@
   <footer class="footer">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="asset/logoblanc.png" alt="GasdProduction" />
+        <img src="asset/logoblanc-nav.png" alt="GasdProduction" />
         <p>Production Vidéo &amp; Direction Artistique.<br />Donnons vie à vos idées.</p>
       </div>
       <nav class="footer-nav">
@@ -382,7 +69,7 @@
       <nav class="footer-nav">
         <h4>Contact</h4>
         <ul>
-          <li><a href="mailto:contact@gasdproduction.com">contact@gasdproduction.com</a></li>
+          <li><a href="mailto:gasdproduction@gmail.com">gasdproduction@gmail.com</a></li>
           <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li>
         </ul>
@@ -390,12 +77,11 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 GasdProduction. Tous droits réservés.</span>
-      <span>Fait avec ♥ par Gaspard Degorre</span>
     </div>
   </footer>
 
   <!-- ===== MAIN JS ===== -->
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261202f"></script>
 
   <!-- ===== FIREBASE + PAGE LOGIC ===== -->
   <script type="module">
@@ -415,7 +101,6 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // ---- Get doc ID from URL ----
     const params = new URLSearchParams(window.location.search);
     const docId = params.get('id');
 
@@ -426,6 +111,28 @@
     }
 
     async function loadProject(id) {
+      if (id === 'wimereux') {
+        renderProject({
+          titre: "Ville de Wimereux",
+          tag: "Rebranding & Identité 360°",
+          folder: 'da',
+          dateAdded: "2026-08-15T00:00:00Z",
+          couleur1: "#2a3342",
+          couleur2: "#e1f2f5"
+        });
+        return;
+      }
+      if (id === 'concert') {
+        renderProject({
+          titre: "Le Grand Concert",
+          tag: "Événementiel & DA Globale",
+          folder: 'da',
+          dateAdded: "2026-07-10T00:00:00Z",
+          couleur1: "#141414",
+          couleur2: "#3d132d"
+        });
+        return;
+      }
       if (id === 'shotv') {
         renderProject({
           titre: "shotv",
@@ -433,87 +140,10 @@
           folder: 'da',
           dateAdded: "2026-05-28T00:00:00Z",
           couleur1: "#262626",
-          couleur2: "#FFA8D3",
-          description: `
-            <div style="font-family: var(--font); padding-right: 20px;">
-              
-              <!-- SECTION : CONCEPT -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #FFA8D3; margin-bottom: 16px; letter-spacing: -0.02em;">Une nouvelle ère pour le sport amateur</h3>
-              <p style="margin-bottom: 40px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                <strong style="color:var(--color-text);">shotv</strong> redéfinit l'expérience du sport amateur en apportant les codes visuels du broadcast professionnel aux clubs locaux. Conçu comme un outil complet de diffusion en direct, shotv intègre des affichages de score dynamiques et des widgets statistiques de pointe.
-              </p>
-
-              <!-- BANNIÈRE PRINCIPALE -->
-              <div style="margin-bottom: 50px;">
-                <img src="asset/dossier shotv/shootv-01.png" style="width: 100%; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.1); display: block;" alt="shotv Brand Identity">
-              </div>
-
-              <!-- SECTION : DESIGN SYSTEM -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #FFA8D3; margin-bottom: 16px; letter-spacing: -0.02em;">Identité Chromatique &amp; Typographie</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                L'identité visuelle de shotv repose sur un contraste saisissant entre un fond anthracite profond et des couleurs d'accentuation ultra-lumineuses : le Rose Pastel (#FFA8D3) et le Vert Néon/Lime (#E9FE71). La typographie <strong style="color:var(--color-text);">Bebas Neue</strong> (pour les scores et données) et <strong style="color:var(--color-text);">Inter</strong> (pour les textes) assurent une lisibilité maximale en diffusion.
-              </p>
-              
-              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 50px;">
-                <div style="background:#262626; height:120px; border-radius:16px; display:flex; flex-direction:column; justify-content:flex-end; padding:15px; border: 1px solid rgba(255,255,255,0.1);">
-                  <span style="font-size:14px; font-weight:900; color:#ffffff; font-family:'Bebas Neue'; letter-spacing:1px;">ANTHRACITE</span>
-                  <span style="font-size:11px; font-weight:700; color:rgba(255,255,255,0.6); letter-spacing:0.1em;">#262626</span>
-                </div>
-                <div style="background:#FFA8D3; height:120px; border-radius:16px; display:flex; flex-direction:column; justify-content:flex-end; padding:15px;">
-                  <span style="font-size:14px; font-weight:900; color:#262626; font-family:'Bebas Neue'; letter-spacing:1px;">ROSE PASTEL</span>
-                  <span style="font-size:11px; font-weight:700; color:#262626; letter-spacing:0.1em;">#FFA8D3</span>
-                </div>
-                <div style="background:#E9FE71; height:120px; border-radius:16px; display:flex; flex-direction:column; justify-content:flex-end; padding:15px;">
-                  <span style="font-size:14px; font-weight:900; color:#262626; font-family:'Bebas Neue'; letter-spacing:1px;">NEON LIME</span>
-                  <span style="font-size:11px; font-weight:700; color:#262626; letter-spacing:0.1em;">#E9FE71</span>
-                </div>
-              </div>
-
-              <!-- SECTION : GRAPHIQUES & STATS -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #FFA8D3; margin-bottom: 16px; letter-spacing: -0.02em;">Système d'Affichage Dynamique</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                L'écosystème graphique inclut des widgets d'attaque, des fiches de statistiques de joueurs complexes, des graphes de momentum, des probabilités de victoire en direct et des alertes de buts clignotantes.
-              </p>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 50px;">
-                <div style="text-align:center;">
-                  <img src="asset/dossier shotv/shootv-03.png" style="width: 100%; border-radius:16px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);" alt="Scorebug & Timer">
-                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Scorebug & Timer principal</p>
-                </div>
-                <div style="text-align:center;">
-                  <img src="asset/dossier shotv/shootv-04.png" style="width: 100%; border-radius:16px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);" alt="Statistiques de match">
-                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Cartouche statistique Joueur</p>
-                </div>
-                <div style="text-align:center;">
-                  <img src="asset/dossier shotv/shootv-05.png" style="width: 100%; border-radius:16px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);" alt="Composition & Remplaçants">
-                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Widget météo & sponsors</p>
-                </div>
-                <div style="text-align:center;">
-                  <img src="asset/dossier shotv/shootv-06.png" style="width: 100%; border-radius:16px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);" alt="Classement en direct">
-                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Transition & Stinger animé</p>
-                </div>
-              </div>
-
-              <!-- JINGLE D'INTRO VIDEO -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #FFA8D3; margin-bottom: 16px; letter-spacing: -0.02em;">Le Jingle d'Intro &amp; Signature Sonore</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                Ce jingle d'introduction sert d'intro pour les rediffusions des matchs. Il intègre une signature sonore marquante qui rappelle le monde du football et transmet toute la ferveur d'un but.
-              </p>
-              
-              <div style="border-radius:18px; overflow:hidden; background:#000; box-shadow: 0 15px 45px rgba(0,0,0,0.3); max-width:600px; margin: 0 auto 50px;">
-                <video controls width="100%" style="display:block;">
-                  <source src="asset/dossier shotv/videoJingleshotvQu'est-ce .mov" type="video/quicktime">
-                  Votre navigateur ne supporte pas la lecture de vidéos.
-                </video>
-              </div>
-
-            </div>
-          `,
-          photos: ["asset/dossier shotv/shootv-01.png"]
+          couleur2: "#FFA8D3"
         });
         return;
       }
-
       if (id === 'piko') {
         renderProject({
           titre: "Piko",
@@ -521,69 +151,10 @@
           folder: 'da',
           dateAdded: "2026-03-01T00:00:00Z",
           couleur1: "#a594f9",
-          couleur2: "#000000",
-          description: `
-            <div style="font-family: var(--font); padding-right: 20px;">
-              
-              <!-- SECTION : CONCEPT -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #a594f9; margin-bottom: 16px; letter-spacing: -0.02em;">Vos soirées ne seront plus jamais les mêmes</h3>
-              <p style="margin-bottom: 40px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                <strong style="color:var(--color-text);">Piko</strong> est l'ultime compagnon de vos soirées. Imaginé pour briser la glace et créer des moments mémorables, le jeu propose 7 modes différents allant du classique "Action ou Vérité" au redoutable "Mode Hot".
-              </p>
-
-              <!-- BANNIÈRE (COULEUR ACCORDÉE AU LOGO) -->
-              <div style="margin-bottom: 50px; background: #dec8c8; border-radius: var(--radius-lg); padding: 80px 40px; display: flex; justify-content: center; align-items: center;">
-                <img src="asset/dossier piko/piko logo grabd-01.png" style="max-height: 180px;" alt="Piko Logo">
-              </div>
-
-
-
-
-              <!-- SECTION : FEATURES -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #a594f9; margin-bottom: 16px; letter-spacing: -0.02em;">Un arsenal de 700+ questions</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                Le cœur de Piko réside dans sa base de données massive. Chaque question a été soigneusement rédigée pour provoquer rires, secrets et discussions. Le design "Bento" de l'interface permet une navigation ultra-fluide entre les catégories.
-              </p>
-
-              <!-- APERÇU APPS -->
-              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 50px;">
-                <img src="asset/dossier piko/IMG_1340.PNG" style="width:100%; border-radius:20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" alt="Piko Screen 1">
-                <img src="asset/dossier piko/IMG_1341.PNG" style="width:100%; border-radius:20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" alt="Piko Screen 2">
-                <img src="asset/dossier piko/IMG_1342.PNG" style="width:100%; border-radius:20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" alt="Piko Screen 3">
-              </div>
-
-              <!-- IDENTITE -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #a594f9; margin-bottom: 16px; letter-spacing: -0.02em;">Identité Visuelle Pop & Dark</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                L'identité joue sur un contraste fort entre un mode sombre profond et des couleurs néons vibrantes. Le logo, tout en rondeur, incarne l'aspect social et ludique de la marque.
-              </p>
-              
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 50px;">
-                <div style="background: #e5b0b0; padding: 40px; border-radius: var(--radius-lg); display: flex; justify-content: center; align-items: center;">
-                  <img src="asset/dossier piko/piko logo grabd-02.png" style="max-height: 80px;" alt="Piko Logo Light">
-                </div>
-                <div style="background: #1a1a1a; padding: 40px; border-radius: var(--radius-lg); display: flex; justify-content: center; align-items: center;">
-                  <img src="asset/dossier piko/piko black.png" style="max-height: 60px;" alt="Piko Logo Dark">
-                </div>
-
-              </div>
-
-
-
-              <!-- AUTRES SCREENS -->
-              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 0;">
-                <img src="asset/dossier piko/IMG_1343.PNG" style="width:100%; border-radius:20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" alt="Piko Screen 4">
-                <img src="asset/dossier piko/IMG_1344.PNG" style="width:100%; border-radius:20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" alt="Piko Screen 5">
-                <img src="asset/dossier piko/IMG_1345.PNG" style="width:100%; border-radius:20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" alt="Piko Screen 6">
-              </div>
-
-            </div>
-          `,
-          photos: ["asset/dossier piko/piko logo grabd-01.png"]
+          couleur2: "#000000"
         });
         return;
       }
-
       if (id === 'oagc') {
         renderProject({
           titre: "Observatoire du Gros Cerveau",
@@ -592,52 +163,10 @@
           dateAdded: "2026-02-01T00:00:00Z",
           lien: "https://gagas69.github.io/OAGC-2026-GASPARD/index.html",
           couleur1: "#1a3c20",
-          couleur2: "#e1eaf0",
-          description: `
-            <div style="font-family: var(--font); padding-right: 20px;">
-              <h3 style="font-size: 26px; font-weight: 800; color: #1a3c20; margin-bottom: 16px; letter-spacing: -0.02em;">Problématique et Intention UX</h3>
-              <p style="margin-bottom: 50px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                <strong style="color:var(--color-text);">Le défi :</strong> Comment transformer un sujet complexe et parfois intimidant (l'astronomie de pointe) en une expérience pédagogique, accueillante et engageante pour le grand public ?<br><br>
-                <strong style="color:var(--color-text);">L'intention :</strong> Créer une "porte d'entrée vers les étoiles". L'interface doit être aussi limpide qu'une nuit sans nuages. L'utilisateur ne doit pas se sentir perdu dans des données techniques, mais invité à une exploration.
-              </p>
-
-              <h3 style="font-size: 26px; font-weight: 800; color: #1a3c20; margin-bottom: 16px; letter-spacing: -0.02em;">Identité Graphique</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                <strong style="color:var(--color-text);">Logotype :</strong> J'ai conçu un symbole qui fusionne l'astronomie et l'humain. Le tracé minimaliste évoque à la fois une coupole d'observation, une orbite et l'idée de protection/accueil.
-              </p>
-              
-              <!-- Intégration Premium des Logos -->
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 50px; background: rgba(26, 60, 32, 0.03); padding: 50px 40px; border-radius: var(--radius-lg); border: 1px solid rgba(26, 60, 32, 0.08);">
-                <div style="display: flex; flex-direction:column; align-items: center; justify-content: center; gap: 20px;">
-                  <img src="asset/oagc/logo seul.png" alt="Logo Seul" style="max-height: 140px; object-fit: contain; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1));">
-                  <span style="font-size:12px; font-weight:700; color:#1a3c20; letter-spacing:0.15em; text-transform:uppercase; text-align:center;">Version Épurée<br><span style="opacity:0.6;font-size:10px;">Le Symbole</span></span>
-                </div>
-                <div style="display: flex; flex-direction:column; align-items: center; justify-content: center; gap: 20px; border-left: 2px solid rgba(26, 60, 32, 0.1); padding-left: 40px;">
-                  <img src="asset/oagc/logo vert.png" alt="Logo Complet" style="max-height: 140px; object-fit: contain; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1));">
-                  <span style="font-size:12px; font-weight:700; color:#1a3c20; letter-spacing:0.15em; text-transform:uppercase; text-align:center;">Version Complète<br><span style="opacity:0.6;font-size:10px;">Vert Olive</span></span>
-                </div>
-              </div>
-
-              <p style="margin-bottom: 50px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                <strong style="color:var(--color-text);">Typographie :</strong> Utilisée pour son aspect futuriste et technologique. Elle ancre l'observatoire dans la modernité et rappelle l'imaginaire de l'exploration spatiale.
-              </p>
-
-              <h3 style="font-size: 26px; font-weight: 800; color: #1a3c20; margin-bottom: 16px; letter-spacing: -0.02em;">Palette Chromatique</h3>
-              <p style="margin-bottom: 0; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                <strong style="color:var(--color-text);">Le Vert "Sauge" / Olive profond :</strong> Contrairement au bleu marine classique de l'espace, ce choix de vert apporte une dimension terrestre et organique. Il rappelle que l'observatoire est situé sur le massif du "Gros Cerveau", liant l'astronomie à la nature et à la géologie locale.
-              </p>
-            </div>
-          `,
-          photos: [
-            "asset/oagc/affiche .png",
-            "asset/oagc/gros-cerveau.png",
-            "asset/oagc/observation.png",
-            "asset/oagc/hero-bg.png"
-          ]
+          couleur2: "#e1eaf0"
         });
         return;
       }
-
       if (id === 'pilot') {
         renderProject({
           titre: "Pilot",
@@ -645,85 +174,10 @@
           folder: 'da',
           dateAdded: "2026-02-15T00:00:00Z",
           couleur1: "#ff6b6b",
-          couleur2: "#1a1a2e",
-          description: `
-            <div style="font-family: var(--font); padding-right: 20px;">
-              
-              <!-- SECTION : CONCEPT -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #ff6b6b; margin-bottom: 16px; letter-spacing: -0.02em;">Le Projet Pilot : Simplifier la vie des freelances</h3>
-              <p style="margin-bottom: 40px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                <strong style="color:var(--color-text);">Pilot</strong> est une application "tout-en-un" conçue de A à Z par Gasd pour répondre aux défis administratifs des créateurs indépendants (vidéastes, photographes, freelances). 
-                <br><br>
-                L'objectif était de centraliser en une seule interface fluide la gestion des clients, la facturation, la planification des tournages et le suivi des déclarations URSSAF.
-              </p>
-
-              <!-- MOCKUP HERO -->
-              <div style="margin-bottom: 50px;">
-                <img src="asset/dossier pilot/Design sans titre.png" style="width: 100%; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.1); display: block;" alt="Pilot Brand Design">
-              </div>
-
-              <!-- SECTION : IDENTITÉ -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #ff6b6b; margin-bottom: 16px; letter-spacing: -0.02em;">Identité Visuelle & Typographie</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                L'identité de Pilot repose sur une alliance entre modernité et caractère. Le logo utilise la typographie <strong style="color:var(--color-text);">Ahsing</strong>, apportant une touche organique et mémorable à une application technique.
-              </p>
-              
-              <div style="display: flex; gap: 40px; margin-bottom: 50px; background: #fff5f5; padding: 40px; border-radius: var(--radius-lg); border: 1px solid #ffe3e3;">
-                <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                  <img src="asset/dossier pilot/Pilot.png" style="max-width:140px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.05));" alt="Logo Pilot">
-                </div>
-                <div style="flex:2; display:flex; flex-direction:column; justify-content:center;">
-                  <p style="color:var(--color-text); font-size:16px; line-height: 1.6; margin:0;">
-                    <strong>Un rouge corail vibrant :</strong> Le choix du <span style="color:#ff6b6b; font-weight:700;">Coral Red</span> n'est pas anodin. Il apporte de l'énergie et de la confiance à l'utilisateur, facilitant le passage à l'action pour les tâches administratives souvent perçues comme rébarbatives.
-                  </p>
-                </div>
-              </div>
-
-              <!-- SECTION : UX & FONCTIONNALITÉS -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #ff6b6b; margin-bottom: 16px; letter-spacing: -0.02em;">Expérience Utilisateur 360°</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                L'interface a été pensée selon les standards Apple, avec un focus sur la clarté et l'efficacité :
-              </p>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 50px;">
-                <div style="text-align:center;">
-                  <img src="asset/dossier pilot/IMG_8978.PNG" style="width: 100%; border-radius:24px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);" alt="Dashboard Pilot">
-                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Dashboard Principal</p>
-                </div>
-                <div style="text-align:center;">
-                  <img src="asset/dossier pilot/IMG_8979.PNG" style="width: 100%; border-radius:24px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);" alt="Gestion Factures">
-                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Gestion des Factures</p>
-                </div>
-                <div style="text-align:center;">
-                  <img src="asset/dossier pilot/IMG_9062.PNG" style="width: 100%; border-radius:24px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);" alt="Agenda Tournages">
-                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Agenda & Tournages</p>
-                </div>
-                <div style="text-align:center;">
-                  <img src="asset/dossier pilot/IMG_9066.PNG" style="width: 100%; border-radius:24px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);" alt="Suivi URSSAF">
-                  <p style="font-size:12px; margin-top:10px; color:var(--color-text-secondary);">Suivi URSSAF</p>
-                </div>
-              </div>
-
-              <!-- SECTION : DÉMO -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #ff6b6b; margin-bottom: 16px; letter-spacing: -0.02em;">Démonstration Interactive</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                Découvrez l'application en action dans cette vidéo de présentation.
-              </p>
-              
-              <div style="border-radius:18px; overflow:hidden; background:#000; box-shadow: 0 15px 45px rgba(0,0,0,0.3); max-width:400px; margin: 0 auto 50px;">
-                <video controls width="100%" style="display:block;">
-                  <source src="asset/dossier pilot/1226.mp4" type="video/mp4">
-                  Votre navigateur ne supporte pas la lecture de vidéos.
-                </video>
-              </div>
-
-            </div>
-          `,
-          photos: ["asset/dossier pilot/Design sans titre.png"]
+          couleur2: "#1a1a2e"
         });
         return;
       }
-
       if (id === 'mursmurs') {
         renderProject({
           titre: "Murs\u00a0Murs",
@@ -731,60 +185,10 @@
           folder: 'da',
           dateAdded: "2026-01-10T00:00:00Z",
           couleur1: "#0D2133",
-          couleur2: "#CDD46B",
-          description: `
-            <div style="font-family: var(--font); padding-right: 20px;">
-
-              <!-- CONCEPT -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #0D2133; margin-bottom: 16px; letter-spacing: -0.02em;">Le Projet : Un Média Autour des Murs</h3>
-              <p style="margin-bottom: 40px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                <strong style="color: var(--color-text);">Murs\u00a0Murs</strong> est un média digital dédié à l'architecture, au design d'intérieur et aux espaces qui nous entourent. L'enjeu : créer une identité visuelle forte qui soit à la fois edgy et accessible, capable de s'imposer sur réseaux sociaux comme sur un site web.
-              </p>
-
-              <!-- LOGO -->
-              <div style="display: flex; align-items: center; justify-content: center; background: #0D2133; border-radius: var(--radius-lg); padding: 60px 40px; margin-bottom: 50px;">
-                <img src="asset/murs. murs/charte graphique murs murs-02.png" alt="Logo Murs Murs" style="max-height: 180px; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));">
-              </div>
-
-              <!-- PALETTE -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #0D2133; margin-bottom: 16px; letter-spacing: -0.02em;">Identité Chromatique</h3>
-              <p style="margin-bottom: 24px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                La palette joue sur des contrastes forts et inattendus pour l'architecture : exit le blanc et le gris neutres. On assume un <strong style="color:#0D2133;">Bleu Nuit profond</strong>, un <strong style="color:#9a9f2a;">Jaune Chartreuse vibrant</strong>, une <strong style="color:#d97a58;">Pêche douce</strong> et un <strong style="color:#7aae7a;">Vert Sauge</strong> qui rappelle la végétation des architectures bio-design.
-              </p>
-              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 50px;">
-                <div style="background:#0D2133; height:80px; border-radius:16px; display:flex; align-items:flex-end; padding:10px;"><span style="font-size:11px; font-weight:700; color:#CDD46B; letter-spacing:0.1em;">#0D2133</span></div>
-                <div style="background:#CDD46B; height:80px; border-radius:16px; display:flex; align-items:flex-end; padding:10px;"><span style="font-size:11px; font-weight:700; color:#0D2133; letter-spacing:0.1em;">#CDD46B</span></div>
-                <div style="background:#F5A07A; height:80px; border-radius:16px; display:flex; align-items:flex-end; padding:10px;"><span style="font-size:11px; font-weight:700; color:#0D2133; letter-spacing:0.1em;">#F5A07A</span></div>
-                <div style="background:#C5DCC0; height:80px; border-radius:16px; display:flex; align-items:flex-end; padding:10px;"><span style="font-size:11px; font-weight:700; color:#0D2133; letter-spacing:0.1em;">#C5DCC0</span></div>
-              </div>
-
-              <!-- CHARTE GRAPHIQUE -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #0D2133; margin-bottom: 16px; letter-spacing: -0.02em;">Système Graphique</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                La charte s'articule autour d'un <strong style="color: var(--color-text);">découpage géométrique en losange</strong> qui vient encadrer les photos, créant une tension visuelle entre la photo brute et la couleur du fond. Chaque post décline ce gabarit dans un coloréis différent selon les humeurs éditoriales.
-              </p>
-              <img src="asset/murs. murs/charte graphique murs murs-01.png" style="width: 100%; border-radius: var(--radius-lg); margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);" alt="Charte graphique">
-
-              <!-- POSTS INSTAGRAM -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #0D2133; margin-bottom: 16px; letter-spacing: -0.02em;">Exemple de Posts Instagram</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                Trois déclinaisons de la charte sur différents coloris : Bleu Nuit, Pêche et Vert Sauge. La photo d'architecture est toujours tronquée et le logo positionné en bas gauche.
-              </p>
-              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 0;">
-                <img src="asset/murs. murs/charte graphique murs murs-04.png" style="width:100%; border-radius:16px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); aspect-ratio:3/4; object-fit:cover;" alt="Post Bleu Nuit">
-                <img src="asset/murs. murs/charte graphique murs murs-05.png" style="width:100%; border-radius:16px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); aspect-ratio:3/4; object-fit:cover;" alt="Post Pêch">
-                <img src="asset/murs. murs/charte graphique murs murs-06.png" style="width:100%; border-radius:16px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); aspect-ratio:3/4; object-fit:cover;" alt="Post Vert">
-              </div>
-
-            </div>
-          `,
-          photos: [
-            "asset/murs. murs/charte graphique murs murs-03.png"
-          ]
+          couleur2: "#CDD46B"
         });
         return;
       }
-
       if (id === 'adamo') {
         renderProject({
           titre: "Da Adamo",
@@ -792,72 +196,7 @@
           folder: 'da',
           dateAdded: "2025-11-20T00:00:00Z",
           couleur1: "#2B3778",
-          couleur2: "#AA4D40",
-          description: `
-            <div style="font-family: var(--font); padding-right: 20px;">
-              
-              <!-- SECTION : CONCEPT -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #AA4D40; margin-bottom: 16px; letter-spacing: -0.02em;">Le Concept : Pizzeria & Épicerie Fine</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                <strong style="color:var(--color-text);">Da Adamo</strong> n'est pas un simple restaurant, c'est une <em>invitation au voyage culinaire en Sicile</em> situé à Mazingarbe. Après des mois de rénovation, l'établissement souffrait d'un problème d'image : la partie épicerie était totalement éclipsée par la partie restauration. 
-                <br><br>
-                L'enjeu de cette Direction Artistique a donc été de revaloriser les deux activités sous une bannière commune, épurée et authentique.
-              </p>
-
-              <!-- MOCKUP FLYER INLINE -->
-              <div style="margin-bottom: 50px;">
-                <img src="asset/dossier da adamo/Mockup flyer.png" style="width: 100%; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.1); display: block;" alt="Flyers Da Adamo">
-              </div>
-
-              <!-- SECTION : IDENTITÉ -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #AA4D40; margin-bottom: 16px; letter-spacing: -0.02em;">Authenticité Sicilienne, Sans Clichés</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                <strong style="color:var(--color-text);">Exit le drapeau Italien :</strong> La charte graphique s'articule autour de motifs traditionnels en céramique ("Majolique") et exploite un univers chromatique profond (<strong>Bleu Nuit, Terracotta, Vert Olive, Crème</strong>).
-              </p>
-              
-              <div style="display: flex; gap: 40px; margin-bottom: 50px; background: #F8F1E9; padding: 40px; border-radius: var(--radius-lg);">
-                <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                  <img src="asset/dossier da adamo/bon gusto.png" style="max-width:200px; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1));" alt="Logo Bon Gusto">
-                </div>
-                <div style="flex:2; display:flex; flex-direction:column; justify-content:center;">
-                  <p style="color:var(--color-text); font-size:16px; line-height: 1.6; margin:0;">
-                    <strong>Typographie manuscrite & Piment :</strong> Le logo rappelle le geste du pizzaiolo tandis que le piment, emblème du tempérament sicilien, vient ponctuer la lecture. Les typographies <strong>Brice</strong> (vintage pour les titres) et <strong>Poppins</strong> (lisibilité web) complètent cet univers équilibré entre charme brut et élégance numérique.
-                  </p>
-                </div>
-              </div>
-
-              <!-- SECTION : PRINT & PACKAGING -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #AA4D40; margin-bottom: 16px; letter-spacing: -0.02em;">Direction Artistique Print & Textile</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                De la boîte à pizza aux tabliers du staff, jusqu'aux menus de salle qui devaient rester lisibles malgré les motifs très chargés, chaque point de touche client a été repensé.
-              </p>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 50px;">
-                <img src="asset/dossier da adamo/Boîte a pizza.png" style="width: 100%; border-radius:12px; background: #f0f0f0;" alt="Boîte à pizza">
-                <img src="asset/dossier da adamo/Tablier.png" style="width: 100%; border-radius:12px; background: #f0f0f0;" alt="Tablier">
-                <img src="asset/dossier da adamo/carte mockup.png" style="width: 100%; grid-column: 1 / -1; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);" alt="Carte Menu">
-              </div>
-
-              <!-- SECTION : DIGITAL -->
-              <h3 style="font-size: 26px; font-weight: 800; color: #AA4D40; margin-bottom: 16px; letter-spacing: -0.02em;">Expérience Digitale (Web & Vidéo)</h3>
-              <p style="margin-bottom: 30px; font-size: 17px; line-height: 1.8; color: var(--color-text-secondary);">
-                Les supports physiques sont augmentés : des <strong>QR codes</strong> orientent les clients vers des vidéos (recettes et tutoriels d'épicerie) venant alimenter leur communication en ligne. Le site web s'aligne totalement avec cette nouvelle identité visuelle rassurante.
-              </p>
-              
-              <div style="margin-bottom: 30px;">
-                <img src="asset/dossier da adamo/maquette site.png" style="width: 100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);" alt="Maquette site web">
-              </div>
-
-              <div style="border-radius:12px; overflow:hidden; background:#000; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
-                <video controls width="100%" poster="asset/dossier da adamo/admin.jpeg" style="display:block;">
-                  <source src="asset/dossier da adamo/BonGusto - Pasta Con Sarde (Da Adamo).mov" type="video/mp4">
-                  Votre navigateur ne supporte pas la lecture de vidéos.
-                </video>
-              </div>
-
-            </div>
-          `,
-          photos: ["asset/dossier da adamo/admin.jpeg"] 
+          couleur2: "#AA4D40"
         });
         return;
       }
@@ -869,26 +208,26 @@
           return;
         }
         renderProject(snap.data());
-      } catch(e) {
+      } catch (e) {
         console.error(e);
         showError('Erreur de connexion Firebase.');
       }
     }
 
     function renderProject(data) {
-      // Update page title
       document.title = `${data.titre || 'Projet'} — GasdProduction`;
 
       const photos = data.photos || [];
       const hasCover = photos.length > 0;
 
-      // Hero media setup
       let heroMediaHTML = '';
       let videoCoverPath = '';
+
+      // La vidéo de Wimereux et Concert sont maintenant en bas. On garde un dégradé propre pour le header.
       if (docId === 'pilot') {
-        videoCoverPath = 'asset/dossier pilot/1226.mp4';
+        videoCoverPath = 'asset/web/dossier pilot/1226.mp4';
       } else if (docId === 'adamo') {
-        videoCoverPath = 'asset/dossier da adamo/BonGusto - Pasta Con Sarde (Da Adamo).mov';
+        videoCoverPath = 'asset/web/dossier da adamo/BonGusto - Pasta Con Sarde (Da Adamo).mp4';
       } else if (docId === 'shotv') {
         videoCoverPath = "asset/dossier shotv/videoJingleshotvQu'est-ce .mov";
       }
@@ -901,11 +240,16 @@
         heroMediaHTML = `<div class="lt-hero-media" style="background: linear-gradient(145deg, ${data.couleur1 || '#a18cd1'}, ${data.couleur2 || '#fbc2eb'});"></div>`;
       }
 
-      // Concept texts
       let conceptTitle = "Une intention créative forte.";
       let conceptDesc = data.description || "Aucune description disponible.";
 
-      if (docId === 'shotv') {
+      if (docId === 'wimereux') {
+        conceptTitle = "Une nouvelle identité balnéaire, minimaliste et statutaire.";
+        conceptDesc = "Le rebranding de la Ville de Wimereux a nécessité de repenser l'identité de A à Z. L'objectif de la charte 2026 était de concevoir un système visuel institutionnel fort, allant du logotype jusqu'aux affiches de communication, en passant par les réseaux sociaux et la vidéo.";
+      } else if (docId === 'concert') {
+        conceptTitle = "Une identité vibrante pour un événement majeur. DA 360° et Vidéo.";
+        conceptDesc = "Pour 'Le Grand Concert' de Vermelles, l'objectif était de créer une direction artistique impactante et déclinable sur tous les supports. Le projet couvre la création du logo, l'identité visuelle (posts réseaux sociaux, cadres pour stories), la signalétique avec le plan du site, ainsi que la production vidéo de A à Z : de la bande-annonce motion design pour écrans géants jusqu'au tournage et montage de l'aftermovie.";
+      } else if (docId === 'shotv') {
         conceptTitle = "Une nouvelle ère de diffusion pour le sport amateur. Des diffusions en direct pensées comme du contenu professionnel.";
         conceptDesc = "shotv est un outil complet de diffusion en direct conçu spécifiquement pour les clubs de sport amateurs. Il apporte des affichages de score automatisés, des fiches de statistiques de joueurs avancées, des graphes de momentum et des transitions animées (stingers) dignes de chaînes de télévision professionnelles.";
       } else if (docId === 'piko') {
@@ -925,20 +269,210 @@
         conceptDesc = "Refonte UX/UI de l'Observatoire du Gros Cerveau. L'interface a été conçue pour guider l'utilisateur avec simplicité à travers des sujets scientifiques complexes. L'identité graphique emploie un vert olive profond en hommage à la géologie du massif calcaire local, couplé à une typographie futuriste d'exploration.";
       }
 
-      // Asymmetric Grid generation
       let gridHTML = '';
-      if (docId === 'shotv') {
+      if (docId === 'wimereux') {
         gridHTML = `
-          <!-- Row 1: Banner full width -->
-          <div class="lt-grid-row">
-            <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
-              <img src="asset/dossier shotv/shootv-01.png" alt="shotv Banner" onclick="openLightbox(0)">
+          <!-- Row 1: Logo & Explications -->
+          <div class="lt-grid-row cols-2" style="align-items: center; margin-bottom: 60px;">
+            <div class="lt-media-card lt-aspect-square lt-reveal" style="background:#e1f2f5; padding: 40px; display:flex; justify-content:center; align-items:center; cursor:zoom-in;" onclick="openLightbox(0)">
+              <img src="asset/Wimereux/Logo_SVG_Bleu.svg" style="max-height:60%; max-width:60%; object-fit:contain; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1));" alt="Logo Wimereux Bleu">
+            </div>
+            <div class="lt-reveal lt-delay-1" style="padding: 20px 40px;">
+              <h3 style="font-size: 26px; font-weight: 800; color: var(--color-text); margin-bottom: 12px; letter-spacing: -0.02em;">Trois Formes, Un Geste.</h3>
+              <p style="font-size: 16px; line-height: 1.8; color: var(--color-text-secondary); margin-bottom: 30px;">
+                Le logotype est constitué de la <strong>voile</strong>, de la <strong>planche</strong> et de la <strong>mer</strong>, dessinées d'un seul mouvement pour exprimer la cohésion de la cité balnéaire. C'est l'expression d'une ville en mouvement, tournée vers l'horizon tout en respectant son socle historique.
+              </p>
+              <h3 style="font-size: 22px; font-weight: 700; color: var(--color-text); margin-bottom: 12px; letter-spacing: -0.02em;">Minimalisme 2026</h3>
+              <p style="font-size: 16px; line-height: 1.8; color: var(--color-text-secondary);">
+                L'identité visuelle se veut dépouillée de tout artifice. La forme devient fonction. Le logo n'est plus une illustration mais un signe distinctif statutaire, capable de s'adapter aux supports numériques les plus fins comme aux gravures architecturales.
+              </p>
             </div>
           </div>
-          <!-- Row 2: 2-column details -->
+
+          <!-- Row 2: Palette Chromatique -->
+          <div class="lt-grid-row" style="margin-bottom: 60px;">
+            <div class="lt-reveal lt-palette-box" style="background:#2a3342; border-radius: var(--radius-card); padding: 40px 60px; color:#fff;">
+              <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 30px; color:#e1f2f5;">Palette Chromatique</h3>
+              <div class="lt-palette-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;">
+                <div style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+                  <div style="width:100%; aspect-ratio:1; border-radius:50%; background:#2a3342; border: 2px solid rgba(255,255,255,0.2); margin-bottom:16px;"></div>
+                  <span style="font-weight:700; font-size:14px; letter-spacing:0.05em;">Bleu Abysse</span>
+                  <span style="font-size:12px; opacity:0.6;">#2A3342</span>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+                  <div style="width:100%; aspect-ratio:1; border-radius:50%; background:#3e5c81; margin-bottom:16px;"></div>
+                  <span style="font-weight:700; font-size:14px; letter-spacing:0.05em;">Bleu Océan</span>
+                  <span style="font-size:12px; opacity:0.6;">#3E5C81</span>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+                  <div style="width:100%; aspect-ratio:1; border-radius:50%; background:#e1f2f5; margin-bottom:16px;"></div>
+                  <span style="font-weight:700; font-size:14px; color:#e1f2f5; letter-spacing:0.05em;">Bleu Ciel</span>
+                  <span style="font-size:12px; opacity:0.6;">#E1F2F5</span>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+                  <div style="width:100%; aspect-ratio:1; border-radius:50%; background:#ed6c4f; margin-bottom:16px;"></div>
+                  <span style="font-weight:700; font-size:14px; color:#ed6c4f; letter-spacing:0.05em;">Corail</span>
+                  <span style="font-size:12px; opacity:0.6;">#ED6C4F</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Affiches entières -->
+          <div class="lt-grid-row" style="margin-bottom: 60px;">
+            <div class="lt-grid-row cols-3">
+              <div class="lt-media-card lt-aspect-portrait lt-reveal" style="background:#f0f2f5; padding: 20px; cursor:zoom-in;">
+                <img src="asset/web/Wimereux/affiche-06.jpg" style="object-fit: contain;" alt="Affiche Feu d'artifice" onclick="openLightbox(1)">
+              </div>
+              <div class="lt-media-card lt-aspect-portrait lt-reveal lt-delay-1" style="background:#f0f2f5; padding: 20px; cursor:zoom-in;">
+                <img src="asset/web/Wimereux/affiche-07.jpg" style="object-fit: contain;" alt="Affiche Aquagym 1" onclick="openLightbox(2)">
+              </div>
+              <div class="lt-media-card lt-aspect-portrait lt-reveal lt-delay-2" style="background:#f0f2f5; padding: 20px; cursor:zoom-in;">
+                <img src="asset/web/Wimereux/affiche-08.jpg" style="object-fit: contain;" alt="Affiche Aquagym 2" onclick="openLightbox(3)">
+              </div>
+            </div>
+            <p style="text-align:center; font-size: 12px; color: var(--color-text-secondary); margin-top: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">
+              Gabarits pour les affiches de communication
+            </p>
+          </div>
+
+          <!-- Row 4: Réseaux Sociaux -->
+          <div class="lt-grid-row cols-2" style="align-items: center; margin-bottom: 60px;">
+            <div class="lt-reveal" style="padding-right: 40px;">
+              <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Déclinaison Social Media</h3>
+              <p style="font-size: 16px; line-height: 1.8; color: var(--color-text-secondary);">
+                Le système d'encoche pour le logo et la "marie-louise" de couleur encadrent l'image, assurant une reconnaissance immédiate et structurée de la prise de parole de la ville sur les réseaux sociaux.
+              </p>
+            </div>
+            <div class="lt-media-card lt-aspect-video lt-reveal lt-delay-1" style="cursor:zoom-in; background: #fff; padding:20px;">
+              <img src="asset/web/Wimereux/Exemple_Facebook.png" style="object-fit:contain; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-radius: var(--radius-card);" onclick="openLightbox(4)">
+            </div>
+          </div>
+
+          <!-- Row 5: Vidéo Finale -->
+          <div class="lt-grid-row" style="margin-top: 80px;">
+            <div class="lt-reveal">
+              <h3 style="font-size: 26px; font-weight: 800; margin-bottom: 16px;">Brand Reveal & Motion Design</h3>
+              <p style="font-size: 16px; line-height: 1.8; color: var(--color-text-secondary); margin-bottom: 24px; max-width: 800px;">
+                Vidéo de présentation de la nouvelle identité, détaillant la construction géométrique du logotype, la palette colorielle et les nouvelles typographies en mouvement.
+              </p>
+              <div class="lt-media-card lt-aspect-video" style="border-radius: var(--radius-card); overflow: hidden; background: #080c16; box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
+                <video src="asset/web/Wimereux/video Wimereux.mp4" controls playsinline style="width: 100%; height: 100%; object-fit: contain;"></video>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (docId === 'concert') {
+        gridHTML = `
+          <!-- Row 1: Logo & Explications -->
+          <div class="lt-grid-row cols-2" style="align-items: center; margin-bottom: 60px;">
+            <div class="lt-media-card lt-aspect-square lt-reveal" style="background:#141414; padding: 40px; display:flex; justify-content:center; align-items:center; cursor:zoom-in;" onclick="openLightbox(0)">
+              <img src="asset/concert/logo poirnnejj.svg" style="max-height:60%; max-width:60%; object-fit:contain; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.5));" alt="Logo Le Grand Concert">
+            </div>
+            <div class="lt-reveal lt-delay-1" style="padding: 20px 40px;">
+              <h3 style="font-size: 26px; font-weight: 800; color: var(--color-text); margin-bottom: 12px; letter-spacing: -0.02em;">L'Événement de l'Année.</h3>
+              <p style="font-size: 16px; line-height: 1.8; color: var(--color-text-secondary); margin-bottom: 30px;">
+                Pour Le Grand Concert de Vermelles, l'enjeu était de concevoir une identité visuelle forte et festive, capable de fédérer un large public autour d'une programmation éclectique. Le logo devient l'étendard de l'événement.
+              </p>
+              <h3 style="font-size: 22px; font-weight: 700; color: var(--color-text); margin-bottom: 12px; letter-spacing: -0.02em;">Déclinaison 360°</h3>
+              <p style="font-size: 16px; line-height: 1.8; color: var(--color-text-secondary);">
+                De la signalétique sur place à la communication digitale, en passant par les visuels projetés sur écrans géants, chaque support a été pensé pour offrir une expérience immersive et totalement cohérente avec l'image du festival.
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 2: Annonces Line-up -->
+          <div class="lt-grid-row" style="margin-bottom: 60px;">
+            <div class="lt-grid-row cols-3">
+              <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
+                <img src="asset/web/concert/post-01.jpg" alt="Post Vegedream" onclick="openLightbox(1)">
+              </div>
+              <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
+                <img src="asset/web/concert/post-02.jpg" alt="Post PZK" onclick="openLightbox(2)">
+              </div>
+              <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-2" style="cursor:zoom-in;">
+                <img src="asset/web/concert/post-03.jpg" alt="Post Planet Tubes" onclick="openLightbox(3)">
+              </div>
+            </div>
+            <p style="text-align:center; font-size: 12px; color: var(--color-text-secondary); margin-top: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">
+              Gabarits de posts Instagram pour l'annonce de la programmation
+            </p>
+          </div>
+
+          <!-- Row 3: Stories & Mobile -->
+          <div class="lt-grid-row cols-2" style="align-items: center; margin-bottom: 60px;">
+            <div class="lt-reveal" style="padding-right: 40px;">
+              <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Communication Mobile & Stories</h3>
+              <p style="font-size: 16px; line-height: 1.8; color: var(--color-text-secondary);">
+                Création de templates dynamiques pour les stories Instagram et Facebook. Un code couleur tranché (jaune, rose, cyan) permet de rythmer les annonces tout en conservant l'ADN festif et impactant du Grand Concert.
+              </p>
+            </div>
+            <div class="lt-grid-row cols-3" style="gap: 12px;">
+              <div class="lt-media-card lt-aspect-mobile lt-reveal" style="cursor:zoom-in; background:#fff; padding:10px;">
+                <img src="asset/concert/storyinstaface-01.png" style="object-fit:contain;" alt="Story Insta Jaune" onclick="openLightbox(4)">
+              </div>
+              <div class="lt-media-card lt-aspect-mobile lt-reveal lt-delay-1" style="cursor:zoom-in; background:#fff; padding:10px;">
+                <img src="asset/concert/storyinstaface-02.png" style="object-fit:contain;" alt="Story Insta Rose" onclick="openLightbox(5)">
+              </div>
+              <div class="lt-media-card lt-aspect-mobile lt-reveal lt-delay-2" style="cursor:zoom-in; background:#fff; padding:10px;">
+                <img src="asset/concert/storyinstaface-03.png" style="object-fit:contain;" alt="Story Insta Cyan" onclick="openLightbox(6)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 4: Plan du site -->
+          <div class="lt-grid-row" style="margin-bottom: 60px;">
+            <div class="lt-reveal" style="margin-bottom: 24px;">
+              <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 12px;">Signalétique & Expérience Utilisateur</h3>
+              <p style="font-size: 16px; line-height: 1.8; color: var(--color-text-secondary); max-width: 800px;">
+                Le plan du site a été entièrement modélisé et illustré en 3D isométrique. Clair, coloré et ultra-lisible, il permet au public de se repérer instantanément sur le lieu de l'événement à Vermelles.
+              </p>
+            </div>
+            <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/concert/plan3.png" alt="Plan du site" onclick="openLightbox(7)">
+            </div>
+          </div>
+
+          <!-- Row 5: Vidéos -->
+          <div class="lt-grid-row" style="margin-top: 80px;">
+            <div class="lt-reveal" style="margin-bottom: 30px;">
+              <h3 style="font-size: 26px; font-weight: 800; margin-bottom: 16px;">Motion Design & Vidéos</h3>
+              <p style="font-size: 16px; line-height: 1.8; color: var(--color-text-secondary); max-width: 800px;">
+                Conception des visuels animés pour rythmer l'événement : un format horizontal adapté aux écrans géants sur scène, et un format vertical pensé pour la promotion en publicité ciblée (Social Ads).
+              </p>
+            </div>
+            <div class="lt-grid-row cols-2">
+              <div class="lt-reveal" style="width: 100%;">
+                <h4 style="font-size:12px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--color-text-secondary); margin-bottom:12px; text-align:center;">Bande-annonce (Écrans géants)</h4>
+                <div class="lt-media-card lt-aspect-square" style="border-radius: var(--radius-card); overflow: hidden; background: #080c16; box-shadow: 0 15px 30px rgba(0,0,0,0.1);">
+                  <video src="asset/web/concert/video pour ectan .mp4" controls playsinline style="width: 100%; height: 100%; object-fit: contain;"></video>
+                </div>
+              </div>
+              <div class="lt-reveal lt-delay-1" style="width: 100%;">
+                <h4 style="font-size:12px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--color-text-secondary); margin-bottom:12px; text-align:center;">Format Vertical (Social Ads)</h4>
+                <div class="lt-media-card lt-aspect-square" style="border-radius: var(--radius-card); overflow: hidden; background: #080c16; box-shadow: 0 15px 30px rgba(0,0,0,0.1);">
+                  <video src="asset/web/concert/video reseau.mp4" controls playsinline style="width: 100%; height: 100%; object-fit: contain;"></video>
+                </div>
+              </div>
+            </div>
+            <div class="lt-reveal" style="width: 100%; margin-top: 40px;">
+              <h4 style="font-size:12px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--color-text-secondary); margin-bottom:12px; text-align:center;">Aftermovie Officiel</h4>
+              <div class="lt-media-card lt-aspect-video" style="border-radius: var(--radius-card); overflow: hidden; background: #080c16; box-shadow: 0 15px 30px rgba(0,0,0,0.15);">
+                <video src="asset/web/concert/grand concert vermeles.mp4" controls playsinline style="width: 100%; height: 100%; object-fit: contain;"></video>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (docId === 'shotv') {
+        gridHTML = `
+          <div class="lt-grid-row">
+            <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
+              <img src="asset/web/dossier shotv/shootv-01.jpg" alt="shotv Banner" onclick="openLightbox(0)">
+            </div>
+          </div>
           <div class="lt-grid-row cols-2">
             <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
-              <img src="asset/dossier shotv/shootv-02.png" alt="shotv Interface" onclick="openLightbox(1)">
+              <img src="asset/web/dossier shotv/shootv-02.jpg" alt="shotv Interface" onclick="openLightbox(1)">
             </div>
             <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="background:#262626; padding: 40px; display:flex; flex-direction:column; justify-content:center; gap:20px; color:#fff;">
               <h4 style="font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#E9FE71; margin:0 0 10px; font-family:'Inter';">Charte de Couleurs</h4>
@@ -949,7 +483,6 @@
               </div>
             </div>
           </div>
-          <!-- Row 3: 2-column displays -->
           <div class="lt-grid-row cols-2">
             <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
               <img src="asset/dossier shotv/shootv-03.png" alt="Scorebug Showcase" onclick="openLightbox(2)">
@@ -958,7 +491,6 @@
               <img src="asset/dossier shotv/shootv-04.png" alt="Player Card Showcase" onclick="openLightbox(3)">
             </div>
           </div>
-          <!-- Row 4: 2-column more display widgets -->
           <div class="lt-grid-row cols-2">
             <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
               <img src="asset/dossier shotv/shootv-05.png" alt="Weather Widget Showcase" onclick="openLightbox(4)">
@@ -967,40 +499,36 @@
               <img src="asset/dossier shotv/aa.png" alt="Stinger Transition Showcase" onclick="openLightbox(5)">
             </div>
           </div>
-          <!-- Row 5: Intro Jingle full width video player -->
           <div class="lt-grid-row">
             <div class="lt-reveal" style="width: 100%; margin-top: 40px;">
               <h3 style="font-size: 24px; font-weight: 800; color: var(--color-text); margin-bottom: 12px; letter-spacing: -0.02em; text-align: left;">Le Jingle de Rediffusion &amp; Signature Sonore</h3>
               <p style="font-size: 16px; line-height: 1.75; color: var(--color-text-secondary); margin-bottom: 24px; text-align: left; max-width: 800px;">
                 Ce jingle d'introduction sert d'intro pour les rediffusions des matchs. Il intègre une signature sonore marquante qui rappelle le monde du football et transmet toute la ferveur d'un but marqué.
               </p>
-              <div class="lt-media-card lt-aspect-video" style="border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 20px 40px rgba(0,0,0,0.12);">
+              <div class="lt-media-card lt-aspect-video" style="border-radius: var(--radius-card); overflow: hidden; background: #000; box-shadow: 0 20px 40px rgba(0,0,0,0.12);">
                 <video src="asset/dossier shotv/videoJingleshotvQu'est-ce .mov" controls playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
               </div>
             </div>
           </div>
-          <!-- Row 6: Presentation Video full width video player -->
           <div class="lt-grid-row">
             <div class="lt-reveal" style="width: 100%; margin-top: 50px;">
               <h3 style="font-size: 24px; font-weight: 800; color: var(--color-text); margin-bottom: 12px; letter-spacing: -0.02em; text-align: left;">Découvrir en action tout ce que propose ce service</h3>
               <p style="font-size: 16px; line-height: 1.75; color: var(--color-text-secondary); margin-bottom: 24px; text-align: left; max-width: 800px;">
                 Visionnez la vidéo de présentation complète pour voir en action toutes les capacités d'affichage de scores, les transitions dynamiques et les widgets d'analyses conçus pour shotv.
               </p>
-              <div class="lt-media-card lt-aspect-video" style="border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 20px 40px rgba(0,0,0,0.12);">
-                <video src="asset/dossier shotv/video pres short.mov" controls playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+              <div class="lt-media-card lt-aspect-video" style="border-radius: var(--radius-card); overflow: hidden; background: #000; box-shadow: 0 20px 40px rgba(0,0,0,0.12);">
+                <video src="asset/web/dossier shotv/video pres short.mp4" controls playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
               </div>
             </div>
           </div>
         `;
       } else if (docId === 'piko') {
         gridHTML = `
-          <!-- Row 1: Logo Banner full width -->
           <div class="lt-grid-row">
             <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
               <img src="asset/dossier piko/piko logo grabd-01.png" alt="Piko Logo Grande" onclick="openLightbox(0)">
             </div>
           </div>
-          <!-- Row 2: 3-column phone app screens -->
           <div class="lt-grid-row cols-3">
             <div class="lt-media-card lt-aspect-mobile lt-reveal" style="cursor:zoom-in;">
               <img src="asset/dossier piko/IMG_1340.PNG" alt="Piko Screen 1" onclick="openLightbox(1)">
@@ -1012,7 +540,6 @@
               <img src="asset/dossier piko/IMG_1342.PNG" alt="Piko Screen 3" onclick="openLightbox(3)">
             </div>
           </div>
-          <!-- Row 3: 2-column logo variations -->
           <div class="lt-grid-row cols-2">
             <div class="lt-media-card lt-aspect-square lt-reveal" style="background:#dec8c8; display:flex; justify-content:center; align-items:center; padding: 40px; cursor:zoom-in;" onclick="openLightbox(4)">
               <img src="asset/dossier piko/piko logo grabd-02.png" style="max-height:80%; max-width:80%; object-fit:contain;" alt="Piko Light">
@@ -1021,7 +548,6 @@
               <img src="asset/dossier piko/piko black.png" style="max-height:70%; max-width:70%; object-fit:contain;" alt="Piko Dark">
             </div>
           </div>
-          <!-- Row 4: 3-column more screens -->
           <div class="lt-grid-row cols-3">
             <div class="lt-media-card lt-aspect-mobile lt-reveal" style="cursor:zoom-in;">
               <img src="asset/dossier piko/IMG_1343.PNG" alt="Piko Screen 4" onclick="openLightbox(6)">
@@ -1036,22 +562,19 @@
         `;
       } else if (docId === 'pilot') {
         gridHTML = `
-          <!-- Row 1: Intro Video Loop full width -->
           <div class="lt-grid-row">
             <div class="lt-media-card lt-aspect-video lt-reveal">
-              <video src="asset/dossier pilot/1226.mp4" autoplay loop muted playsinline></video>
+              <video src="asset/web/dossier pilot/1226.mp4" autoplay loop muted playsinline></video>
             </div>
           </div>
-          <!-- Row 2: 2-column App Dashboards -->
           <div class="lt-grid-row cols-2">
             <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
-              <img src="asset/dossier pilot/IMG_8978.PNG" alt="Dashboard Principal" onclick="openLightbox(0)">
+              <img src="asset/web/dossier pilot/IMG_8978.jpg" alt="Dashboard Principal" onclick="openLightbox(0)">
             </div>
             <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
               <img src="asset/dossier pilot/IMG_8979.PNG" alt="Gestion des Factures" onclick="openLightbox(1)">
             </div>
           </div>
-          <!-- Row 3: 2-column Scheduler URSSAF -->
           <div class="lt-grid-row cols-2">
             <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
               <img src="asset/dossier pilot/IMG_9062.PNG" alt="Agenda Tournages" onclick="openLightbox(2)">
@@ -1060,7 +583,6 @@
               <img src="asset/dossier pilot/IMG_9066.PNG" alt="Suivi URSSAF" onclick="openLightbox(3)">
             </div>
           </div>
-          <!-- Row 4: Logo/Brand mockup full width -->
           <div class="lt-grid-row">
             <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
               <img src="asset/dossier pilot/Design sans titre.png" alt="Pilot Brand mockup" onclick="openLightbox(4)">
@@ -1069,16 +591,14 @@
         `;
       } else if (docId === 'mursmurs') {
         gridHTML = `
-          <!-- Row 1: Logo Banner full width -->
           <div class="lt-grid-row">
             <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
-              <img src="asset/murs. murs/charte graphique murs murs-02.png" alt="Logo Murs Murs Banner" onclick="openLightbox(0)">
+              <img src="asset/murs. murs/lolo.png" alt="Logo Murs Murs Banner" onclick="openLightbox(0)">
             </div>
           </div>
-          <!-- Row 2: 2-column Layout Spec and Colors -->
           <div class="lt-grid-row cols-2">
             <div class="lt-media-card lt-aspect-bento lt-reveal" style="cursor:zoom-in;">
-              <img src="asset/murs. murs/charte graphique murs murs-01.png" alt="Système Graphique Specs" onclick="openLightbox(1)">
+              <img src="asset/web/murs. murs/charte graphique murs murs-01.jpg" alt="Système Graphique Specs" onclick="openLightbox(1)">
             </div>
             <div class="lt-media-card lt-aspect-bento lt-reveal lt-delay-1" style="background:#0D2133; padding: 40px; display:flex; flex-direction:column; justify-content:center; gap:20px; color:#fff;">
               <h4 style="font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#CDD46B; margin:0 0 10px;">Palette Chromatique</h4>
@@ -1090,46 +610,41 @@
               </div>
             </div>
           </div>
-          <!-- Row 3: 3-column Instagram Posts -->
           <div class="lt-grid-row cols-3">
             <div class="lt-media-card lt-aspect-portrait lt-reveal" style="cursor:zoom-in;">
-              <img src="asset/murs. murs/charte graphique murs murs-04.png" alt="Instagram Post 1" onclick="openLightbox(2)">
+              <img src="asset/web/murs. murs/charte graphique murs murs-04.jpg" alt="Instagram Post 1" onclick="openLightbox(2)">
             </div>
             <div class="lt-media-card lt-aspect-portrait lt-reveal lt-delay-1" style="cursor:zoom-in;">
-              <img src="asset/murs. murs/charte graphique murs murs-05.png" alt="Instagram Post 2" onclick="openLightbox(3)">
+              <img src="asset/web/murs. murs/charte graphique murs murs-05.png" alt="Instagram Post 2" onclick="openLightbox(3)">
             </div>
             <div class="lt-media-card lt-aspect-portrait lt-reveal lt-delay-2" style="cursor:zoom-in;">
-              <img src="asset/murs. murs/charte graphique murs murs-06.png" alt="Instagram Post 3" onclick="openLightbox(4)">
+              <img src="asset/web/murs. murs/charte graphique murs murs-06.png" alt="Instagram Post 3" onclick="openLightbox(4)">
             </div>
           </div>
         `;
       } else if (docId === 'adamo') {
         gridHTML = `
-          <!-- Row 1: Brand Video full width -->
           <div class="lt-grid-row">
             <div class="lt-media-card lt-aspect-video lt-reveal">
-              <video src="asset/dossier da adamo/BonGusto - Pasta Con Sarde (Da Adamo).mov" poster="asset/dossier da adamo/admin.jpeg" autoplay loop muted playsinline></video>
+              <video src="asset/web/dossier da adamo/BonGusto - Pasta Con Sarde (Da Adamo).mp4" poster="asset/dossier da adamo/admin.jpeg" autoplay loop muted playsinline></video>
             </div>
           </div>
-          <!-- Row 2: 2-column Print & Packaging -->
           <div class="lt-grid-row cols-2">
             <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
-              <img src="asset/dossier da adamo/Boîte a pizza.png" alt="Boîte à pizza mockup" onclick="openLightbox(0)">
+              <img src="asset/web/dossier da adamo/Boîte a pizza.jpg" alt="Boîte à pizza mockup" onclick="openLightbox(0)">
             </div>
             <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
-              <img src="asset/dossier da adamo/Tablier.png" alt="Tabliers staff mockup" onclick="openLightbox(1)">
+              <img src="asset/web/dossier da adamo/Tablier.png" alt="Tabliers staff mockup" onclick="openLightbox(1)">
             </div>
           </div>
-          <!-- Row 3: Menu mockup full width -->
           <div class="lt-grid-row">
             <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
-              <img src="asset/dossier da adamo/carte mockup.png" alt="Mockup Menu" onclick="openLightbox(2)">
+              <img src="asset/web/dossier da adamo/carte mockup.jpg" alt="Mockup Menu" onclick="openLightbox(2)">
             </div>
           </div>
-          <!-- Row 4: 2-column Web layout and food cover -->
           <div class="lt-grid-row cols-2">
             <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
-              <img src="asset/dossier da adamo/maquette site.png" alt="Maquette site web mockup" onclick="openLightbox(3)">
+              <img src="asset/web/dossier da adamo/maquette site.jpg" alt="Maquette site web mockup" onclick="openLightbox(3)">
             </div>
             <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
               <img src="asset/dossier da adamo/admin.jpeg" alt="Food Cover Photo" onclick="openLightbox(4)">
@@ -1138,13 +653,11 @@
         `;
       } else if (docId === 'oagc') {
         gridHTML = `
-          <!-- Row 1: Observation scene full width -->
           <div class="lt-grid-row">
             <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
               <img src="asset/oagc/observation.png" alt="Observation" onclick="openLightbox(0)">
             </div>
           </div>
-          <!-- Row 2: 2-column Logo Designs -->
           <div class="lt-grid-row cols-2">
             <div class="lt-media-card lt-aspect-square lt-reveal" style="background:#e1eaf0; padding: 40px; display:flex; justify-content:center; align-items:center; cursor:zoom-in;" onclick="openLightbox(1)">
               <img src="asset/oagc/logo seul.png" style="max-height:85%; max-width:85%; object-fit:contain;" alt="OAGC Logo Symbole">
@@ -1153,13 +666,11 @@
               <img src="asset/oagc/logo vert.png" style="max-height:85%; max-width:85%; object-fit:contain;" alt="OAGC Logo Vert">
             </div>
           </div>
-          <!-- Row 3: Poster full width -->
           <div class="lt-grid-row">
             <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
               <img src="asset/oagc/affiche .png" alt="OAGC Affiche de communication" onclick="openLightbox(3)">
             </div>
           </div>
-          <!-- Row 4: 2-column UI mockups -->
           <div class="lt-grid-row cols-2">
             <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
               <img src="asset/oagc/gros-cerveau.png" alt="OAGC Gros Cerveau Screen" onclick="openLightbox(4)">
@@ -1170,40 +681,36 @@
           </div>
         `;
       } else {
-        // Dynamic loading from Firebase: build asymmetric structure from loaded photo array
         if (photos.length > 0) {
           let rows = [];
           let idx = 0;
           while (idx < photos.length) {
             if (idx === 0) {
-              // Row 1: Full-width cover
               rows.push(`
                 <div class="lt-grid-row">
                   <div class="lt-media-card lt-aspect-video lt-reveal" style="cursor:zoom-in;">
-                    <img src="${photos[idx]}" alt="Creation ${idx+1}" onclick="openLightbox(${idx})">
+                    <img src="${photos[idx]}" alt="Creation ${idx + 1}" onclick="openLightbox(${idx})">
                   </div>
                 </div>
               `);
               idx += 1;
             } else if (idx + 1 < photos.length) {
-              // Row 2: 2-columns (side by side)
               rows.push(`
                 <div class="lt-grid-row cols-2">
                   <div class="lt-media-card lt-aspect-square lt-reveal" style="cursor:zoom-in;">
-                    <img src="${photos[idx]}" alt="Creation ${idx+1}" onclick="openLightbox(${idx})">
+                    <img src="${photos[idx]}" alt="Creation ${idx + 1}" onclick="openLightbox(${idx})">
                   </div>
                   <div class="lt-media-card lt-aspect-square lt-reveal lt-delay-1" style="cursor:zoom-in;">
-                    <img src="${photos[idx+1]}" alt="Creation ${idx+2}" onclick="openLightbox(${idx+1})">
+                    <img src="${photos[idx + 1]}" alt="Creation ${idx + 2}" onclick="openLightbox(${idx + 1})">
                   </div>
                 </div>
               `);
               idx += 2;
             } else {
-              // Remaining single photo: Full-width widescreen
               rows.push(`
                 <div class="lt-grid-row">
                   <div class="lt-media-card lt-aspect-wide lt-reveal" style="cursor:zoom-in;">
-                    <img src="${photos[idx]}" alt="Creation ${idx+1}" onclick="openLightbox(${idx})">
+                    <img src="${photos[idx]}" alt="Creation ${idx + 1}" onclick="openLightbox(${idx})">
                   </div>
                 </div>
               `);
@@ -1214,14 +721,12 @@
         }
       }
 
-      // External link button
       const linkHTML = data.lien
         ? `<div style="text-align:center; margin-top:40px;"><a href="${data.lien}" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:16px;">Voir le site web du projet ↗</a></div>`
         : '';
 
       const backLink = (data.folder === 'da') ? 'creations-da.html' : 'creations.html';
 
-      // Assemble page body in Leroy Tremblot layout
       const page = document.getElementById('projectPage');
       page.innerHTML = `
         <!-- HERO -->
@@ -1252,60 +757,62 @@
           <div class="da-cta lt-reveal" style="margin-top:100px;">
             <p>Envie de collaborer ?</p>
             <h2>Parlons-en.</h2>
-            <a href="mailto:contact@gasdproduction.com" class="btn btn-primary" style="font-size:17px; padding:18px 40px;">
+            <a href="mailto:gasdproduction@gmail.com" class="btn btn-primary" style="font-size:17px; padding:18px 40px;">
               Me contacter
             </a>
           </div>
         </section>
       `;
 
-      // Store photos globally for lightbox
       let lightboxPhotos = photos;
-      if (docId === 'shotv') {
+      if (docId === 'wimereux') {
         lightboxPhotos = [
-          "asset/dossier shotv/shootv-01.png",
-          "asset/dossier shotv/shootv-02.png",
-          "asset/dossier shotv/shootv-03.png",
-          "asset/dossier shotv/shootv-04.png",
-          "asset/dossier shotv/shootv-05.png",
-          "asset/dossier shotv/aa.png"
+          "asset/Wimereux/Logo_SVG_Bleu.svg",
+          "asset/web/Wimereux/affiche-06.jpg",
+          "asset/web/Wimereux/affiche-07.jpg",
+          "asset/web/Wimereux/affiche-08.jpg",
+          "asset/web/Wimereux/Exemple_Facebook.png"
+        ];
+      } else if (docId === 'concert') {
+        lightboxPhotos = [
+          "asset/concert/logo poirnnejj.svg",
+          "asset/web/concert/post-01.jpg",
+          "asset/web/concert/post-02.jpg",
+          "asset/web/concert/post-03.jpg",
+          "asset/concert/storyinstaface-01.png",
+          "asset/concert/storyinstaface-02.png",
+          "asset/concert/storyinstaface-03.png",
+          "asset/concert/plan3.png"
+        ];
+      } else if (docId === 'shotv') {
+        lightboxPhotos = [
+          "asset/web/dossier shotv/shootv-01.jpg", "asset/web/dossier shotv/shootv-02.jpg", "asset/dossier shotv/shootv-03.png",
+          "asset/dossier shotv/shootv-04.png", "asset/dossier shotv/shootv-05.png", "asset/dossier shotv/aa.png"
         ];
       } else if (docId === 'piko') {
         lightboxPhotos = [
-          "asset/dossier piko/piko logo grabd-01.png",
-          "asset/dossier piko/IMG_1340.PNG", "asset/dossier piko/IMG_1341.PNG", "asset/dossier piko/IMG_1342.PNG",
-          "asset/dossier piko/piko logo grabd-02.png", "asset/dossier piko/piko black.png",
-          "asset/dossier piko/IMG_1343.PNG", "asset/dossier piko/IMG_1344.PNG", "asset/dossier piko/IMG_1345.PNG"
+          "asset/dossier piko/piko logo grabd-01.png", "asset/dossier piko/IMG_1340.PNG", "asset/dossier piko/IMG_1341.PNG", "asset/dossier piko/IMG_1342.PNG",
+          "asset/dossier piko/piko logo grabd-02.png", "asset/dossier piko/piko black.png", "asset/dossier piko/IMG_1343.PNG", "asset/dossier piko/IMG_1344.PNG", "asset/dossier piko/IMG_1345.PNG"
         ];
       } else if (docId === 'pilot') {
         lightboxPhotos = [
-          "asset/dossier pilot/IMG_8978.PNG", "asset/dossier pilot/IMG_8979.PNG",
-          "asset/dossier pilot/IMG_9062.PNG", "asset/dossier pilot/IMG_9066.PNG",
-          "asset/dossier pilot/Design sans titre.png"
+          "asset/web/dossier pilot/IMG_8978.jpg", "asset/dossier pilot/IMG_8979.PNG", "asset/dossier pilot/IMG_9062.PNG", "asset/dossier pilot/IMG_9066.PNG", "asset/dossier pilot/Design sans titre.png"
         ];
       } else if (docId === 'mursmurs') {
         lightboxPhotos = [
-          "asset/murs. murs/charte graphique murs murs-02.png",
-          "asset/murs. murs/charte graphique murs murs-01.png",
-          "asset/murs. murs/charte graphique murs murs-04.png",
-          "asset/murs. murs/charte graphique murs murs-05.png",
-          "asset/murs. murs/charte graphique murs murs-06.png"
+          "asset/murs. murs/lolo.png", "asset/web/murs. murs/charte graphique murs murs-01.jpg", "asset/web/murs. murs/charte graphique murs murs-04.jpg", "asset/web/murs. murs/charte graphique murs murs-05.png", "asset/web/murs. murs/charte graphique murs murs-06.png"
         ];
       } else if (docId === 'adamo') {
         lightboxPhotos = [
-          "asset/dossier da adamo/Boîte a pizza.png", "asset/dossier da adamo/Tablier.png",
-          "asset/dossier da adamo/carte mockup.png", "asset/dossier da adamo/maquette site.png",
-          "asset/dossier da adamo/admin.jpeg"
+          "asset/web/dossier da adamo/Boîte a pizza.jpg", "asset/web/dossier da adamo/Tablier.png", "asset/web/dossier da adamo/carte mockup.jpg", "asset/web/dossier da adamo/maquette site.jpg", "asset/dossier da adamo/admin.jpeg"
         ];
       } else if (docId === 'oagc') {
         lightboxPhotos = [
-          "asset/oagc/observation.png", "asset/oagc/logo seul.png", "asset/oagc/logo vert.png",
-          "asset/oagc/affiche .png", "asset/oagc/gros-cerveau.png", "asset/oagc/hero-bg.png"
+          "asset/oagc/observation.png", "asset/oagc/logo seul.png", "asset/oagc/logo vert.png", "asset/oagc/affiche .png", "asset/oagc/gros-cerveau.png", "asset/oagc/hero-bg.png"
         ];
       }
       window._daPhotos = lightboxPhotos;
 
-      // Trigger scroll reveal observer binding
       if (window.initLtReveals) {
         window.initLtReveals();
       }
@@ -1321,7 +828,6 @@
   </script>
 
   <script>
-    // ===== LIGHTBOX =====
     let _lightboxIndex = 0;
 
     function openLightbox(idx) {
@@ -1353,7 +859,6 @@
       }, 150);
     }
 
-    // Keyboard navigation
     document.addEventListener('keydown', e => {
       const lb = document.getElementById('lightbox');
       if (!lb.classList.contains('open')) return;
@@ -1363,4 +868,5 @@
     });
   </script>
 </body>
+
 </html>
